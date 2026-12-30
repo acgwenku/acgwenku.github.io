@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { landscape, mark } from './art.mjs'
+import { createCatalog } from './catalog.mjs'
 const { date, groups, terms, pairs, examples } = JSON.parse(readFileSync('library.json', 'utf8'))
 const base = 'https://acgwenku.github.io',
   main = 'https://www.v2dao.com'
@@ -27,6 +28,7 @@ function gate(links) {
 }
 const menu = [
   ['/', '词典'],
+  ['/books/', '书库'],
   ['/compare/', '辨析'],
   ['/examples/', '书例'],
   ['/about/', '说明'],
@@ -84,13 +86,27 @@ function search() {
   return `<form role="search" class="search" data-search autocomplete="off"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="query" type="search" name="q" aria-label="查词或别称，多个关键词用逗号分隔" placeholder="输入标签或别称，多个词用逗号隔开" maxlength="120"><button type="reset" hidden>清空</button><button>查词</button></form><div id="status" role="status"></div>`
 }
 const intro = `<section class="hero"><div class="wrap"><div class="kicker">仅限成年人　/　V2DAO 自营</div><h1><em>18X</em> 小说标签词典</h1><p>从题材到内容预警，读懂成人书目里的缩写和别称。</p>${search()}<div class="quick"><span>常查</span>${['r18', 'ntr', 'ntl', 'wife', 'level', 'sm'].map((k) => link(term(k), byId.get(k).name)).join('')}</div></div></section>`
+const catalog = createCatalog({
+  date,
+  terms,
+  groups,
+  examples,
+  main,
+  safe,
+  link,
+  term,
+  ref,
+  gate,
+  article,
+  page,
+})
 const count = terms.length
 page(
   '/',
   '18X 小说标签词典｜R18 成人向题材、预警与书目辨析',
-  `收录 ${count} 个有 V2DAO 目录记录的题材词条。查找 NTR、NTL、纯爱、人妻、高H 等标签的含义、常用别称和区别。仅限成年人。`,
+  `收录 ${count} 个有 V2DAO 目录记录的题材词条。查找 NTR、NTL、纯爱、人妻、高H 等题材，在 ${catalog.count} 本小说中按标签、作者和篇幅选书。仅限成年人。`,
   intro +
-    `<div class="wrap directory"><div class="head"><h2>按题材查词</h2><span>${count} 个词条 · ${pairs.length} 组辨析</span></div>
+    `<div class="wrap directory">${catalog.ribbon}<div class="head"><h2>按题材查词</h2><span>${count} 个词条 · ${pairs.length} 组辨析</span></div>
 <nav class="topics" aria-label="题材索引">${groups.map((g) => groupLink(g)).join('')}</nav>
 <aside class="spot"><div><b>容易混淆</b>${link('/compare/', '全部辨析 →', 'more')}</div>${pairLinks([pairs[0], pairs[1], pairs[20], pairs[6]])}</aside>
 <div id="lookup">${groups.map((g, i) => `<section><div class="head"><h2><i>${String(i + 1).padStart(2, '0')}</i>${groupLink(g)}</h2>${link(group(g.id), g.question + ' →', 'more')}</div>${grid(groupTerms(g))}</section>`).join('')}</div></div>`,
@@ -124,14 +140,14 @@ for (const t of terms) {
   const refs = t.entries.flatMap((e, i) =>
     e.link ? [ref(main + '/novels/' + e.kind + '/' + encodeURIComponent(e.label), labels[i])] : [],
   )
-  const list = `<section class="records"><h2>V2DAO 目录记录</h2><ul>${t.entries.map((e, i) => `<li>${safe(labels[i])}<b>${e.count.toLocaleString('en-US')} 项</b></li>`).join('')}</ul><p>${date} 核对。各入口分别计数，可能重复收录同一作品。${refs.length < t.entries.length ? '部分列表仅展示统计。' : ''}</p>${gate(refs)}</section>`
+  const list = `<section class="records"><h2>V2DAO 目录记录</h2><ul>${t.entries.map((e, i) => `<li>${safe(labels[i])}<b>${e.sample ? '本库 ' : ''}${e.count.toLocaleString('en-US')} 项</b></li>`).join('')}</ul><p>${date} 核对。${t.entries.some((e) => e.sample) ? '标有“本库”的数字仅统计本站书目。' : ''}各入口分别计数，可能重复收录同一作品。${refs.length < t.entries.length ? '部分列表仅展示统计。' : ''}</p>${gate(refs)}</section>`
   page(
     term(t.id),
     t.name + '是什么意思？' + t.aliases.slice(0, 2).join('、') + '｜18X 词典',
     t.def + ' ' + t.tip,
     article(
       `<h1>${t.name}</h1><p class="alias">相关写法　${safe(t.aliases.join(' · '))}</p><p class="lead">${safe(t.def)}</p>`,
-      `<div class="columns"><div><h2>读标签时留意什么？</h2><p>${safe(t.tip)}</p>${related.length ? '<h2>常见区别</h2>' + pairLinks(related) : ''}<h2>相关词条</h2>${chips(t.related)}${link('/compare/', '任选两个词对照 →', 'more')}</div>${list}</div>${bs.length ? '<h2>书目用例</h2>' + bookList(bs) : ''}`,
+      `<div class="columns"><div><h2>读标签时留意什么？</h2><p>${safe(t.tip)}</p>${related.length ? '<h2>常见区别</h2>' + pairLinks(related) : ''}<h2>相关词条</h2>${chips(t.related)}${link('/compare/', '任选两个词对照 →', 'more')}</div>${list}</div>${bs.length ? '<h2>书目用例</h2>' + bookList(bs) : ''}${catalog.fromTerm(t)}`,
       [groupLink(g)],
     ),
     '/',
@@ -203,7 +219,7 @@ for (const b of examples) {
     '《' + b.title + '》标签怎么读？｜18X 书目用例',
     b.note,
     article(
-      `<h1>《${safe(b.title)}》</h1><p class="lead">${safe(b.note)}</p>`,
+      `<h1>《${safe(b.title)}》</h1>${catalog.exampleSummary(b.id)}<p class="lead">${safe(b.note)}</p>`,
       `<h2>分类与标签选读</h2>${fields(b)}${grid(b.terms.map((k) => byId.get(k)))}${gate([ref(main + '/contents/' + b.id, 'V2DAO 书目 · ' + b.title)])}
  ${ps.length ? '<h2>容易混淆的词</h2>' + pairLinks(ps) : ''}${near.length ? '<h2>有共同标签的书例</h2>' + bookList(near) : ''}`,
       [link(examplesPath, '书例')],
@@ -211,14 +227,16 @@ for (const b of examples) {
     examplesPath,
   )
 }
+catalog.render()
 page(
   '/about/',
   '词典收录说明、分级与隐私',
   'ACG 文库与 V2DAO 由同一运营方维护。面向成年人，说明词条、别称、书目来源和统计方法。',
   article(
-    '<h1>词典收录说明</h1><p class="lead">ACG 文库与 V2DAO 由同一运营方维护，仅面向年满 18 岁、符合所在地年龄要求的读者。本站只提供文字释义和书目辨析。</p>',
+    '<h1>词典收录说明</h1><p class="lead">ACG 文库与 V2DAO 由同一运营方维护，仅面向年满 18 岁、符合所在地年龄要求的读者。本站提供文字释义、书目检索和标签辨析。</p>',
     `<section class="copy"><h2>这些词从哪里来？</h2><p>${date}，我们对照了 V2DAO 小说目录的分类、标签和书名。每个词条至少对应一条主站记录。相关写法包含繁简体、缩写、读者习惯用语和相关搜索词，具体能在主站找到的名称单列在“目录记录”。</p>
- <h2>为什么数量不同？</h2><p>同一本书可以有多个标签，分类与标签也可能同名。以 ${link(term('r18'), 'R18')} 为例，R18、R-18 和 18X 都有独立记录。页面只展示核对当日各自的数量，没有合计或推算搜索热度。部分入口只列数字，收录情况会变化。</p>
+ <h2>书库收录哪些作品？</h2><p>${link('/books/', '小说书库')} 列出 ${catalog.count} 本作品。书名、标签和字数来自 V2DAO 已发布的小说目录，章数另与书目记录核对。只展示部分分类和标签。平均每章字数由总字数除以章数得出。这里只核对书目，无法逐章确认内容。请留意主站提示。</p>
+ <h2>为什么数量不同？</h2><p>同一本书可以有多个标签，分类与标签也可能同名。以 ${link(term('r18'), 'R18')} 为例，R18、R-18 和 18X 都有独立记录。页面只展示核对当日各自的数量，没有合计或推算搜索热度。部分入口只列数字，收录情况会变化。“本库”计数只包括本站选入的作品。</p>
  <h2>分级能告诉我什么？</h2><p>书目标签没有统一标准。作者的提示、每一篇的具体内容和所在平台规则都需要单独确认。关于 R-18 与 R-18G 的平台用法，可参阅 <a href="https://www.pixiv.help/hc/zh-cn/articles/235585288" rel="noreferrer noopener">pixiv 的年龄限制说明</a>。</p>
  <h2>查词时会留下什么？</h2><p>搜索和双词对照在当前页面完成，本站脚本不保存查词记录。点开词条会访问独立的网址，浏览器和托管服务可能保留访问记录。成人站外链默认折叠，需主动展开并点击，站外内容适用对方的访问规则。</p>
  ${link('/', '回到词典 →', 'more')}</section>`,
