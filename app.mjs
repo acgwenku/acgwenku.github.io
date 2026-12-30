@@ -1,4 +1,4 @@
-import { matches, filterBooks } from './model.mjs'
+import { matches, filterBooks, normalize, readingPlan } from './model.mjs'
 const form = document.querySelector('[data-search]')
 if (form) {
   const input = form.elements.q,
@@ -149,4 +149,52 @@ if (finder) {
     if (!event.persisted) readTag()
   })
   readTag()
+}
+
+const pace = document.getElementById('pace')
+if (pace) {
+  const [a, b] = JSON.parse(pace.dataset.totals)
+  const minutes = document.getElementById('minutes'),
+    speed = document.getElementById('speed')
+  const refresh = () => {
+    const plan = readingPlan(a, b, Number(speed.value), Number(minutes.value))
+    document.getElementById('minutes-label').textContent = minutes.value + ' 分钟'
+    document.querySelectorAll('.estimate').forEach((node, i) => {
+      node.querySelector('[data-days]').textContent = plan[i].days.toLocaleString('zh-Hans') + ' 天'
+      node.querySelector('[data-session]').textContent = plan[i].text
+    })
+  }
+  pace.addEventListener('input', refresh)
+  pace.addEventListener('change', refresh)
+  pace.addEventListener('reset', () => requestAnimationFrame(refresh))
+  pace.addEventListener('submit', (e) => e.preventDefault())
+  window.addEventListener('pageshow', refresh)
+  refresh()
+}
+const findPair = document.getElementById('pair-find')
+if (findPair) {
+  const input = findPair.querySelector('input'),
+    items = [...document.querySelectorAll('[data-find]')]
+  function narrow() {
+    const keys = input.value
+      .split(/[\s，,、]+/u)
+      .map(normalize)
+      .filter(Boolean)
+    let count = 0
+    for (const a of items) {
+      a.hidden = !keys.every((q) => a.dataset.find.includes(q))
+      if (!a.hidden) count++
+    }
+    document.getElementById('pair-count').textContent = count
+      ? '共 ' + count + ' 本可对照'
+      : '未找到可对照书目。请减少条件或到书库查看其他书目。'
+  }
+  findPair.addEventListener('submit', (e) => {
+    e.preventDefault()
+    narrow()
+  })
+  findPair.addEventListener('reset', () => requestAnimationFrame(narrow))
+  input.addEventListener('input', narrow)
+  window.addEventListener('pageshow', narrow)
+  narrow()
 }

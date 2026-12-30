@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { normalize as normalText } from './model.mjs'
+import { makeMatch } from './match.mjs'
 
 const records = JSON.parse(readFileSync('books.json', 'utf8'))
 const format = (n) => n.toLocaleString('en-US')
@@ -44,6 +45,7 @@ export function createCatalog({
     ]
     return { ...b, url, example, keys }
   })
+  const match=makeMatch({entries,terms,term,article,page,link,safe,date})
   const count = entries.length
   const done = entries.filter((b) => b.done).length
   const index = new Map(terms.map((t) => [t.id, entries.filter((b) => b.keys.includes(t.id))]))
@@ -102,8 +104,8 @@ export function createCatalog({
       caption + '。在同一页筛选成人向书目的题材、连载进度和篇幅，查看分类、章节与关联词。',
       article(
         `<div class="shelfhead"><h1>18X 小说书库</h1><p>${caption}</p></div>
-  <p class="guide">选一个题材，再输入另一个词，可以查两者的交集。每本书都能查看字数、章节与原始书目。</p>`,
-        `${controls}${data}
+  <p class="guide">选一个题材，再输入另一个词，可以查两者的交集。每本书都列有字数与章数，部分书目还可查看来源。</p>`,
+        `${match.intro}${controls}${data}
   <div id="matches" role="status" tabindex="-1">共 ${format(count)} 本</div>
   <div id="volumes">${entries.map(row).join('')}</div>
   <nav id="pager" aria-label="书库翻页" hidden><button type="button">上一页</button><label><select aria-label="跳到指定页"></select></label><button type="button">下一页</button></nav>
@@ -112,11 +114,15 @@ export function createCatalog({
       shelf,
     )
   }
+  function source(b) {
+    if (b.catalogOnly) return '<p class="record-note">本条仅列书目信息，暂不提供站外入口。</p>'
+    return gate([ref(main + '/contents/' + b.id, 'V2DAO 书目 · ' + b.title)])
+  }
   function similar(b) {
     const scores = new Map()
     for (const k of b.keys) {
       const list = index.get(k)
-      for (const x of list) if (x !== b) scores.set(x, (scores.get(x) || 0) + 1 / Math.sqrt(list.length))
+      for (const x of list) if (x !== b && !x.catalogOnly) scores.set(x, (scores.get(x) || 0) + 1 / Math.sqrt(list.length))
     }
     return [...scores]
       .sort(([x, s], [y, z]) => z - s || Math.abs(x.words - b.words) - Math.abs(y.words - b.words))
@@ -135,7 +141,7 @@ export function createCatalog({
     const summary = `${b.author ? b.author + ' · ' : ''}${state(b)} · ${details(b)}。${names.join('、')}。`
     const stats = `<dl class="facts"><div><dt>进度</dt><dd>${state(b)}</dd></div><div><dt>总字数</dt><dd>${format(b.words)}</dd></div><div><dt>已列章节</dt><dd>${format(b.chapters)} 章</dd></div><div><dt>平均每章</dt><dd>约 ${format(Math.round(b.words / b.chapters))} 字</dd></div></dl>`
     const byline = `<p class="byline">${writer}<span>书目核对　${date}</span></p>`
-    const links = gate([ref(main + '/contents/' + b.id, 'V2DAO 书目 · ' + b.title)])
+    const links = source(b)
     const gloss = `<section class="notebook"><h2>题材怎么读</h2>${shown.map((t) => `<div><h3>${link(term(t.id), t.name)}</h3><p>${safe(t.def)}</p>${link(path(t.id), '查看含此词的书目（' + index.get(t.id).length + '） →', 'more')}</div>`).join('')}</section>`
     const nearby = other.length
       ? `<section class="selection"><h2>有共同标签的书目</h2>${mini(other)}</section>`
@@ -154,7 +160,7 @@ export function createCatalog({
       b.title + '。' + summary,
       article(
         `<h1>《${safe(b.title)}》</h1>${byline}${stats}`,
-        `<section class="sourcefields"><h2>分类与标签</h2>${renderFields(b)}${links}</section>${gloss}${nearby}${link(shelf, '返回书库 →', 'more')}`,
+        `<section class="sourcefields"><h2>分类与标签</h2>${renderFields(b)}${links}</section>${match.menu(b)}${gloss}${nearby}${link(shelf, '返回书库 →', 'more')}`,
         [link(shelf, '小说书库')],
       ),
       shelf,
@@ -169,10 +175,15 @@ export function createCatalog({
   function render() {
     directory()
     for (const b of entries) if (!b.example) detail(b)
+    match.render()
   }
   function exampleSummary(id) {
     const b = entries.find((x) => x.id === id)
     return `<p class="byline">${b.author ? safe(b.author) + ' · ' : ''}${state(b)} · ${details(b)}${link(shelf, '查看书库 →')}</p>`
   }
-  return { ribbon, render, fromTerm, exampleSummary, count }
+  function exampleTools(id) {
+    const b=entries.find(b=>b.id===id)
+    return source(b)+match.menu(b)
+  }
+  return { ribbon:ribbon+match.intro, render, fromTerm, exampleSummary,exampleTools, count }
 }

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
-import { matches, filterBooks } from './model.mjs'
+import { matches, filterBooks, readingPlan } from './model.mjs'
 const read = (file) => readFileSync(file, 'utf8')
 const { groups, terms, pairs, examples } = JSON.parse(read('library.json'))
 const books = JSON.parse(read('books.json'))
@@ -73,12 +73,17 @@ test('local lookup supports variants and comma-separated alternatives', () => {
 })
 test('all canonical pages are discoverable from the home page without scripts', () => {
   unique(pages)
-  assert.equal(pages.length, 5 + terms.length + groups.length + pairs.length + books.length)
+  const comparisons = pages.filter((p) => p.startsWith('/match/') && p !== '/match/')
+  assert.equal(
+    pages.length,
+    6 + terms.length + groups.length + pairs.length + books.length + comparisons.length,
+  )
+  const listed = new Set(pages)
   const pending = new Set(['/']),
     titles = [],
     descs = []
   for (const path of pending) {
-    assert.ok(pages.includes(path), path)
+    assert.ok(listed.has(path), path)
     const body = readPage(path)
     assert.ok(body.includes('rel="canonical" href="' + base + path + '"'))
     titles.push(body.match(/<title>([^<]+)<\/title>/)[1])
@@ -106,7 +111,7 @@ test('only reviewed destinations appear behind an adult disclosure, no automatic
         .filter((e) => e.link)
         .map((e) => v2 + '/novels/' + e.kind + '/' + encodeURIComponent(e.label)),
     )
-    .concat(books.map((b) => v2 + '/contents/' + b.id))
+    .concat(books.filter((b) => !b.catalogOnly).map((b) => v2 + '/contents/' + b.id))
   unique(refs)
   const found = []
   for (const path of [...pages, '/404.html']) {
@@ -130,6 +135,7 @@ test('only reviewed destinations appear behind an adult disclosure, no automatic
         (href.startsWith('/') && !href.startsWith('//')) ||
           href.startsWith('#') ||
           href === base + path ||
+          (path === '/about/' && href === 'https://github.com/acgwenku/acgwenku.github.io/issues') ||
           href === 'https://www.pixiv.help/hc/zh-cn/articles/235585288',
         href,
       )
@@ -149,10 +155,10 @@ test('R18 spellings stay separate, no guessed category or tag links', () => {
   assert.equal([...picker.matchAll(/<template id="panel-/g)].length, terms.length)
 })
 
-test('every novel has a unique public detail link, correct source fields and a static directory path', () => {
+test('every novel uses the correct source fields, reference status and a static directory path', () => {
   const directory = readPage('/books/'),
     seen = new Set(examples.map((b) => b.id))
-  assert.ok(books.length >= 500 && books.length <= 1000)
+  assert.ok(books.length >= 1000 && books.filter((b) => !b.catalogOnly).length >= 800)
   unique(books.map((b) => b.id))
   unique(books.map((b) => b.title))
   assert.equal([...directory.matchAll(/class="volume"/g)].length, books.length)
@@ -167,7 +173,7 @@ test('every novel has a unique public detail link, correct source fields and a s
     const url = (seen.has(b.id) ? '/example/' : '/book/') + b.id + '/'
     const body = readPage(url)
     assert.ok(directory.includes('href="' + url + '"'))
-    assert.ok(body.includes('href="' + v2 + '/contents/' + b.id + '"'))
+    assert.equal(body.includes('href="' + v2 + '/contents/' + b.id + '"'), !b.catalogOnly)
     assert.ok(body.includes(b.words.toLocaleString('en-US')))
     assert.ok(body.includes(b.chapters.toLocaleString('en-US') + ' 章'))
     assert.ok(body.includes(b.done ? '已完结' : '连载中'))
@@ -215,4 +221,96 @@ test('filters intersect title, aliases, keywords, length and state; ordering is 
   assert.deepEqual(run({ order: 'chapters' }), [sample[2], sample[0], sample[1]])
   assert.deepEqual(run({ order: 'small' }), sample)
   assert.deepEqual(run({}), sample)
+})
+
+test('all selections are unique, independently useful same-theme reading comparisons', () => {
+  const termsByLabel = new Map(terms.flatMap((t) => t.entries.map((e) => [e.kind + '/' + e.label, t])))
+  const pool = new Map(
+    books.map((b) => {
+      const keys = ['categories', 'tags']
+        .flatMap((k) => b[k].map((v) => termsByLabel.get(k + '/' + v)))
+        .filter((t) => t.group !== 'length')
+      return [
+        b.id,
+        {
+          ...b,
+          topics: new Set(keys),
+          url: (examples.some((x) => x.id === b.id) ? '/example/' : '/book/') + b.id + '/',
+        },
+      ]
+    }),
+  )
+  const links = new Map()
+  for (const b of pool.values()) {
+    const row = readPage(b.url)
+    const paths = hrefs(row).filter((h) => h.startsWith('/match/') && h !== '/match/')
+    unique(paths)
+    assert.ok(paths.length <= 28)
+    if (b.catalogOnly) {
+      assert.equal(paths.length, 0)
+      assert.match(row, /仅列书目信息/)
+      assert.ok(!row.includes(v2))
+    }
+    for (const path of paths) {
+      if (!links.has(path)) links.set(path, new Set())
+      links.get(path).add(b.id)
+    }
+  }
+  const routes = pages.filter((p) => p.startsWith('/match/') && p !== '/match/')
+  const menu = readPage('/match/')
+  assert.ok(routes.length > 0)
+  assert.equal(links.size, routes.length)
+  const bookLinks = new Set(hrefs(menu).filter((v) => v.endsWith('#against')))
+  const actuallyUsed = new Set()
+  for (const url of routes) {
+    const m = url.match(/^\/match\/([a-zA-Z0-9_-]+)~([a-zA-Z0-9_-]+)\/$/)
+    assert.ok(m && m[1] < m[2], url)
+    const a = pool.get(m[1]),
+      b = pool.get(m[2])
+    assert.ok(!a.catalogOnly && !b.catalogOnly && a.chapters > 1 && b.chapters > 1)
+    assert.deepEqual(links.get(url), new Set([a.id, b.id]))
+    const shared = [...a.topics].filter((t) => b.topics.has(t))
+    assert.ok(new Set(shared.map((t) => t.group)).size >= 2)
+    assert.ok(a.topics.size + b.topics.size > 2 * shared.length)
+    const differs = (x, y) => Math.max(x, y) >= 1.5 * Math.min(x, y)
+    assert.ok(
+      a.done !== b.done || differs(a.words, b.words) || differs(a.words / a.chapters, b.words / b.chapters),
+    )
+    const html = readPage(url)
+    assert.ok(!html.includes(v2))
+    const data = JSON.parse(html.match(/data-totals='([^']+)'/)[1])
+    assert.deepEqual(
+      data,
+      [a, b].map(({ words, chapters }) => ({ words, chapters })),
+    )
+    const days = [...html.matchAll(/data-days>([\d,]+) 天/g)].map((m) => Number(m[1].replaceAll(',', '')))
+    assert.deepEqual(
+      days,
+      [a, b].map((x) => Math.ceil(x.words / 9000)),
+    )
+    for (const book of [a, b]) {
+      actuallyUsed.add(book.url + '#against')
+      assert.ok(html.includes('href="' + book.url + '"') && html.includes(book.words.toLocaleString('en-US')))
+      assert.ok(html.includes(book.done ? '已完结' : '连载中'))
+    }
+    for (const t of shared) assert.ok(html.includes('href="/term/' + t.id + '/"'))
+  }
+  assert.deepEqual(actuallyUsed, bookLinks)
+})
+test('daily reading budget rounds up partial days and respects chapter boundaries', () => {
+  const short = { words: 9000, chapters: 3 },
+    long = { words: 9001, chapters: 1 }
+  const run = (speed, minutes) => readingPlan(short, long, speed, minutes)
+  assert.deepEqual(
+    run(300, 30).map((p) => p.days),
+    [1, 2],
+  )
+  assert.deepEqual(
+    run(100, 5).map((p) => p.days),
+    [18, 19],
+  )
+  assert.match(run(100, 5)[0].text, /分 6 天/)
+  assert.match(run(300, 20)[0].text, /能读完 2 个/)
+  assert.throws(() => run(0, 1), RangeError)
+  assert.throws(() => run(300, Infinity), RangeError)
 })
