@@ -1,4 +1,4 @@
-import { matches } from './model.mjs'
+import { matches, filterBooks } from './model.mjs'
 const form = document.querySelector('[data-search]')
 if (form) {
   const input = form.elements.q,
@@ -65,3 +65,88 @@ if (tool) {
   draw()
 }
 document.documentElement.classList.add('ready')
+
+const finder = document.querySelector('#finder')
+if (finder) {
+  const container = document.getElementById('volumes')
+  const stats = document.getElementById('matches')
+  const nav = document.getElementById('pager')
+  const [prev, next] = nav.querySelectorAll('button')
+  const jump = nav.querySelector('select')
+  const dict = JSON.parse(document.getElementById('glossary').textContent)
+  const rows = [...container.querySelectorAll('.volume')].map((node) => ({
+    node,
+    key: node.dataset.key,
+    terms: node.dataset.terms.split(' '),
+    done: node.dataset.done,
+    words: Number(node.dataset.words),
+    chapters: Number(node.dataset.chapters),
+  }))
+  const size = 36
+  let hits = [],
+    current = 0
+  function show(index, move = false) {
+    const pages = Math.ceil(hits.length / size)
+    current = Math.max(0, Math.min(index, pages - 1))
+    const start = current * size
+    const visible = hits.slice(start, start + size)
+    container.replaceChildren(...visible.map((row) => row.node))
+    stats.textContent = hits.length
+      ? `共 ${hits.length.toLocaleString('zh-Hans')} 本　·　第 ${start + 1}–${start + visible.length} 本`
+      : '所选条件没有匹配书目。可减少关键词，或清空筛选。'
+    jump.value = String(current)
+    nav.hidden = pages <= 1
+    prev.disabled = current === 0
+    next.disabled = current + 1 >= pages
+    if (move) {
+      stats.focus({ preventScroll: true })
+      stats.scrollIntoView({ block: 'start' })
+    }
+  }
+  function refresh() {
+    hits = filterBooks(rows, dict, Object.fromEntries(new FormData(finder)))
+    jump.replaceChildren(
+      ...Array.from(
+        { length: Math.ceil(hits.length / size) },
+        (_, n) => new Option('第 ' + (n + 1) + ' 页', String(n)),
+      ),
+    )
+    show(0)
+  }
+  function readTag() {
+    const hash = new URL(document.URL).hash
+    if (hash.startsWith('#tag-')) {
+      const key = hash.slice(5)
+      if (dict.some(([id]) => id === key)) finder.elements.topic.value = key
+    }
+    refresh()
+  }
+  function clearHash() {
+    const current = new URL(document.URL)
+    if (current.hash.startsWith('#tag-')) history.replaceState(null, '', current.pathname)
+  }
+  finder.addEventListener('submit', (event) => {
+    event.preventDefault()
+    refresh()
+    show(0, true)
+  })
+  finder.addEventListener('input', (event) => {
+    if (event.target.name === 'topic') clearHash()
+    refresh()
+  })
+  finder.addEventListener('reset', () => {
+    clearHash()
+    requestAnimationFrame(() => {
+      refresh()
+      finder.elements.query.focus()
+    })
+  })
+  prev.addEventListener('click', () => show(current - 1, true))
+  next.addEventListener('click', () => show(current + 1, true))
+  jump.addEventListener('change', () => show(Number(jump.value), true))
+  window.addEventListener('hashchange', readTag)
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) readTag()
+  })
+  readTag()
+}

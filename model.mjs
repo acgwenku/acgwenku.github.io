@@ -1,4 +1,4 @@
-function normalize(s) {
+export function normalize(s) {
   return s
     .normalize('NFKC')
     .toLowerCase()
@@ -12,4 +12,32 @@ export function matches(words, query) {
     .map(normalize)
     .filter(Boolean)
   return !chunks.length || chunks.some((q) => keys.some((k) => k.includes(q)))
+}
+
+// Multiple words mean all conditions must be met. A spelling can match a field or the label it resolves to.
+export function filterBooks(
+  rows,
+  dictionary,
+  { query = '', topic = '', state = '', lengthBand = '', order = 'index' } = {},
+) {
+  const needles = query
+    .split(/[\s,，、|｜]+/u)
+    .map(normalize)
+    .filter(Boolean)
+    .map((q) => ({
+      q,
+      keys: new Set(dictionary.filter(([, aliases]) => aliases.includes(q)).map(([key]) => key)),
+    }))
+  const hits = rows.filter((r) => {
+    if (topic && !r.terms.includes(topic)) return false
+    if (state !== '' && r.done !== state) return false
+    if (lengthBand === 'brief' && r.words >= 50000) return false
+    if (lengthBand === 'middle' && (r.words < 50000 || r.words >= 300000)) return false
+    if (lengthBand === 'long' && r.words < 300000) return false
+    return needles.every(({ q, keys }) => r.key.includes(q) || r.terms.some((k) => keys.has(k)))
+  })
+  if (order === 'small') hits.sort((x, y) => x.words - y.words)
+  if (order === 'large') hits.sort((x, y) => y.words - x.words)
+  if (order === 'chapters') hits.sort((x, y) => y.chapters - x.chapters)
+  return hits
 }

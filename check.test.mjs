@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
-import { matches } from './model.mjs'
+import { matches, filterBooks } from './model.mjs'
 const read = (file) => readFileSync(file, 'utf8')
 const { groups, terms, pairs, examples } = JSON.parse(read('library.json'))
+const books = JSON.parse(read('books.json'))
 const base = 'https://acgwenku.github.io',
   v2 = 'https://www.v2dao.com'
 const readPage = (url) => read('public' + url + 'index.html')
@@ -72,7 +73,7 @@ test('local lookup supports variants and comma-separated alternatives', () => {
 })
 test('all canonical pages are discoverable from the home page without scripts', () => {
   unique(pages)
-  assert.equal(pages.length, 4 + terms.length + groups.length + pairs.length + examples.length)
+  assert.equal(pages.length, 5 + terms.length + groups.length + pairs.length + books.length)
   const pending = new Set(['/']),
     titles = [],
     descs = []
@@ -83,7 +84,8 @@ test('all canonical pages are discoverable from the home page without scripts', 
     titles.push(body.match(/<title>([^<]+)<\/title>/)[1])
     descs.push(body.match(/name="description" content="([^"]+)"/)[1])
     const visible = body.replaceAll(/<template[^>]*>[\s\S]*?<\/template>/g, '')
-    for (const link of hrefs(visible)) {
+    for (const href of hrefs(visible)) {
+      const link = href.split('#')[0]
       if (!link.startsWith('/')) continue
       if (link.endsWith('/')) pending.add(link)
       else assert.ok(existsSync('public' + link), link)
@@ -104,7 +106,7 @@ test('only reviewed destinations appear behind an adult disclosure, no automatic
         .filter((e) => e.link)
         .map((e) => v2 + '/novels/' + e.kind + '/' + encodeURIComponent(e.label)),
     )
-    .concat(examples.map((b) => v2 + '/contents/' + b.id))
+    .concat(books.map((b) => v2 + '/contents/' + b.id))
   unique(refs)
   const found = []
   for (const path of [...pages, '/404.html']) {
@@ -145,4 +147,72 @@ test('R18 spellings stay separate, no guessed category or tag links', () => {
     assert.ok(!readPage('/term/' + id + '/').includes('/novels/categories/'))
   const picker = readPage('/compare/')
   assert.equal([...picker.matchAll(/<template id="panel-/g)].length, terms.length)
+})
+
+test('every novel has a unique public detail link, correct source fields and a static directory path', () => {
+  const directory = readPage('/books/'),
+    seen = new Set(examples.map((b) => b.id))
+  assert.ok(books.length >= 500 && books.length <= 1000)
+  unique(books.map((b) => b.id))
+  unique(books.map((b) => b.title))
+  assert.equal([...directory.matchAll(/class="volume"/g)].length, books.length)
+  const labels = new Map(terms.flatMap((t) => t.entries.map((e) => [e.kind + '/' + e.label, t.id])))
+  for (const b of books) {
+    assert.match(b.id, /^[a-zA-Z0-9_-]+$/)
+    assert.ok(b.categories.length + b.tags.length > 0)
+    assert.ok(Number.isSafeInteger(b.words) && b.words > 0)
+    assert.ok(Number.isSafeInteger(b.chapters) && b.chapters > 0)
+    assert.equal(typeof b.done, 'boolean')
+    assert.ok(b.title && !/[<>\n]/.test(b.title))
+    const url = (seen.has(b.id) ? '/example/' : '/book/') + b.id + '/'
+    const body = readPage(url)
+    assert.ok(directory.includes('href="' + url + '"'))
+    assert.ok(body.includes('href="' + v2 + '/contents/' + b.id + '"'))
+    assert.ok(body.includes(b.words.toLocaleString('en-US')))
+    assert.ok(body.includes(b.chapters.toLocaleString('en-US') + ' 章'))
+    assert.ok(body.includes(b.done ? '已完结' : '连载中'))
+    for (const kind of ['categories', 'tags'])
+      for (const label of b[kind]) {
+        const id = labels.get(kind + '/' + label)
+        assert.ok(id, kind + '/' + label)
+        if (!seen.has(b.id)) assert.ok(body.includes('href="/term/' + id + '/"'))
+      }
+  }
+  for (const e of examples) {
+    const b = books.find((b) => b.id === e.id)
+    assert.equal(b.title, e.title)
+    for (const field of ['tags', 'categories'])
+      assert.ok(
+        e[field].every((k) => b[field].some((name) => labels.get(field + '/' + name) === k)),
+        e.title + ' ' + field,
+      )
+  }
+  for (const t of terms) {
+    for (const e of t.entries.filter((e) => e.sample)) {
+      assert.equal(e.count, books.filter((b) => b[e.kind].includes(e.label)).length, e.label)
+      assert.ok(!e.link)
+    }
+  }
+  assert.ok(!directory.includes('https://www.v2dao.com/contents/'))
+})
+test('filters intersect title, aliases, keywords, length and state; ordering is stable', () => {
+  const sample = [
+    { terms: ['ntr', 'swords'], done: '1', key: '松林|作者甲|ntr|武侠', words: 49999, chapters: 20 },
+    { terms: ['ntr', 'city'], done: '0', key: '松林续|作者乙|ntr|都市', words: 50000, chapters: 15 },
+    { terms: ['love', 'old'], done: '1', key: '京城|作者丙|纯爱|古风', words: 300000, chapters: 120 },
+  ]
+  const dict = [
+    ['ntr', ['ntr', '寝取られ']],
+    ['love', ['纯爱', '純愛']],
+  ]
+  const run = (options) => filterBooks(sample, dict, options)
+  assert.deepEqual(run({ topic: 'ntr', query: '武侠', state: '1', lengthBand: 'brief' }), [sample[0]])
+  assert.deepEqual(run({ query: '寝取られ 作者乙', lengthBand: 'middle' }), [sample[1]])
+  assert.deepEqual(run({ query: '松林，ＮＴＲ' }), [sample[0], sample[1]])
+  assert.deepEqual(run({ topic: 'ntr', query: '纯爱' }), [])
+  assert.deepEqual(run({ query: '純愛', lengthBand: 'long' }), [sample[2]])
+  assert.deepEqual(run({ order: 'large' }), [sample[2], sample[1], sample[0]])
+  assert.deepEqual(run({ order: 'chapters' }), [sample[2], sample[0], sample[1]])
+  assert.deepEqual(run({ order: 'small' }), sample)
+  assert.deepEqual(run({}), sample)
 })
