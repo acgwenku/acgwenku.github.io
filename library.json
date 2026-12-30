@@ -1,0 +1,2149 @@
+{
+  "date": "2026-12-30",
+  "groups": [
+    {
+      "id": "relations",
+      "name": "感情与视角",
+      "question": "同一段关系，谁在讲？",
+      "lead": "从 NTR、NTL 到无绿，先看故事跟着哪一方走。一个标签可能描写冲突，另一个标签则在说明作者排除了哪类情节。"
+    },
+    {
+      "id": "identity",
+      "name": "人物与身份",
+      "question": "称呼里藏着什么信息？",
+      "lead": "人妻、熟女和 OL 回答的是不同问题。把婚姻状态、角色气质和职业分开，能少走很多弯路。"
+    },
+    {
+      "id": "structure",
+      "name": "关系与配对",
+      "question": "一条感情线，还是多条？",
+      "lead": "用 1v1、NP 和后宫区分关系人数和叙事中心。再看百合、耽美等配对词，别从一枚标签推断所有人的结局。"
+    },
+    {
+      "id": "notice",
+      "name": "尺度与预警",
+      "question": "内容分级能说明什么？",
+      "lead": "18X 是阅读年龄提示。题材偏好、冲突强度和描写篇幅各有自己的标记。先读预警，碰到不确定的内容可以直接略过。"
+    },
+    {
+      "id": "style",
+      "name": "服饰与偏好",
+      "question": "视觉线索能指向哪些题材？",
+      "lead": "制服是服装，OL 是职业身份。把材质、颜色、装束和角色关系拆开，就能理解为什么几枚相近的标签会同时出现。"
+    },
+    {
+      "id": "telling",
+      "name": "叙事与口味",
+      "question": "谁在讲，讲给谁听？",
+      "lead": "女性视角是叙述位置，女频是读者定位，剧情和甜文则在说叙事侧重与情绪。三个问题可以分别回答。"
+    },
+    {
+      "id": "world",
+      "name": "背景与设定",
+      "question": "同一题材放在哪个世界？",
+      "lead": "都市、古风、武侠、玄幻与同人描述成人小说的背景或创作来源。和关系词一起看，才能分清作品在讲什么。"
+    },
+    {
+      "id": "length",
+      "name": "篇幅与版本",
+      "question": "书目里的长度和进度",
+      "lead": "短篇、中篇和长篇是站内篇幅标记。连载进度、是否完结和版本来源另有含义，不能从篇幅猜出来。"
+    }
+  ],
+  "terms": [
+    {
+      "id": "ntr",
+      "group": "relations",
+      "name": "NTR",
+      "aliases": ["寝取られ", "Netorare", "被寝取", "苦主视角", "NTR文"],
+      "def": "已有亲密关系受到第三方介入，故事多从失去信任的那一方展开。",
+      "tip": "如果你在意的是背叛情节，除了 NTR，还要看绿帽和出轨。不同作者对暧昧、误会与实质关系变化的标法并不统一。",
+      "related": ["ntl", "green", "nogreen"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "NTR",
+          "count": 907
+        },
+        {
+          "kind": "categories",
+          "label": "NTR",
+          "count": 187
+        }
+      ]
+    },
+    {
+      "id": "ntl",
+      "group": "relations",
+      "name": "NTL",
+      "aliases": ["寝取り", "Netori", "主动方视角", "NTL文"],
+      "def": "中文书目常用来突出介入他人关系的一方，也有人直接写日文“寝取り”。",
+      "tip": "同一事件换个叙述位置，读者感受到的冲突就会变化。一本有多个视角的书可能同时出现 NTR 和 NTL，不能当成录入重复。",
+      "related": ["ntr", "green", "affair"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "NTL",
+          "count": 297
+        }
+      ]
+    },
+    {
+      "id": "love",
+      "group": "relations",
+      "name": "纯爱",
+      "aliases": ["纯爱文", "純愛", "纯爱向", "纯爱小说"],
+      "def": "强调感情本身和双方的情感投入。成人书目里的纯爱与描写尺度是两件事。",
+      "tip": "若你还希望关系保持一对一，可以接着核对 1v1 和无绿。纯爱有时只描述某条感情线，不担保作品中没有其他冲突。",
+      "related": ["nogreen", "one", "sweet"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "纯爱",
+          "count": 498
+        },
+        {
+          "kind": "categories",
+          "label": "纯爱",
+          "count": 33
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "group": "relations",
+      "name": "绿帽",
+      "aliases": ["绿文", "戴绿帽", "綠帽", "绿帽文"],
+      "def": "常用来提示伴侣关系里出现背叛或被背叛的感受。",
+      "tip": "绿帽较常概括情节或身份，NTR 更常被用来指叙事感受。若简介只写绿帽，仍需看它是过去的经历、主要矛盾还是旁支。",
+      "related": ["ntr", "affair", "nogreen"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "绿帽",
+          "count": 238
+        },
+        {
+          "kind": "categories",
+          "label": "绿帽",
+          "count": 94
+        }
+      ]
+    },
+    {
+      "id": "nogreen",
+      "group": "relations",
+      "name": "无绿",
+      "aliases": ["无NTR", "无绿文", "不绿", "無綠"],
+      "def": "作者或整理者用来说明作品不走伴侣背叛这条路线。",
+      "tip": "它排除的是一类冲突，没有承诺配对人数。无绿和后宫可以出现在同一条书目里。想找固定配对，再核对 1v1。",
+      "related": ["love", "green", "one"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "无绿",
+          "count": 177
+        }
+      ]
+    },
+    {
+      "id": "affair",
+      "group": "relations",
+      "name": "出轨",
+      "aliases": ["婚外情", "婚外恋", "出軌"],
+      "def": "描述一段关系越过原有约定。叙事可以跟着当事人、伴侣或旁观者。",
+      "tip": "先看关系何时确立，以及双方的约定。对已经分手的角色、过去经历和当前冲突，作者可能采用不同标法。",
+      "related": ["ntr", "wife", "green"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "出轨",
+          "count": 113
+        }
+      ]
+    },
+    {
+      "id": "contrast",
+      "group": "relations",
+      "name": "反差",
+      "aliases": ["反差感", "反差文", "双面人设"],
+      "def": "人物在不同场合呈现的气质、身份或行为有明显落差。",
+      "tip": "反差可以来自公众形象与私下习惯，也可以来自人物成长。它不限定谁在关系里主动，也不能据此推断成人描写的多少。",
+      "related": ["reverse", "office", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "反差",
+          "count": 765
+        },
+        {
+          "kind": "categories",
+          "label": "反差",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "group": "relations",
+      "name": "逆推",
+      "aliases": ["女方主动", "反向追求", "逆推文"],
+      "def": "常提示女方主动推动关系，改变作品惯常设定的追求方向。",
+      "tip": "主动追求与同意是两个不同问题。这个标签不能说明另一方的意愿，也不能替代作品的内容警告。",
+      "related": ["contrast", "heroine", "agency"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "逆推",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "group": "relations",
+      "name": "下克上",
+      "aliases": ["以下克上", "上下位反转"],
+      "def": "设定中原本处于较低位置的人物改变了双方的权力关系。",
+      "tip": "可能是组织内的地位变化，也可能只发生在两人的互动中。身份反转不等于性格反差，后者并不要求权力转移。",
+      "related": ["contrast", "mistress", "reverse"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "下克上",
+          "count": 101
+        },
+        {
+          "kind": "categories",
+          "label": "下克上",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "id": "nts",
+      "group": "relations",
+      "name": "NTS",
+      "aliases": ["寝取らせ", "Netorase", "主动安排视角"],
+      "def": "在部分中文书目中，原本的伴侣知情并主动促成关系变化，作者会用 NTS 标出这个前提。",
+      "tip": "NTR 多强调失去信任的一方，NTL 多关注介入者。读 NTS 还要单独查看当事人是否都知情同意，三个字母无法代替这一判断。",
+      "related": ["ntr", "ntl", "swap"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "NTS",
+          "count": 3,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "group": "relations",
+      "name": "换妻",
+      "aliases": ["換妻", "伴侣交换", "换偶题材"],
+      "def": "以成年伴侣之间的关系交换为题材的标签，通常涉及两对或更多伴侣。",
+      "tip": "标签只给出了关系结构。是否事先有约定、是否有人隐瞒，决定了它和出轨、NTR 等词能否同时使用。",
+      "related": ["nts", "affair", "np"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "换妻",
+          "count": 17,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "hunt",
+      "group": "relations",
+      "name": "猎艳",
+      "aliases": ["獵艷", "猎艳文", "猎艳小说"],
+      "def": "侧重同一角色先后遇见和追求不同对象的经历。",
+      "tip": "如果几段关系依次开展，最终可能只留下一条主线。后宫关注多条关系围绕谁展开，猎艳强调追求的过程。",
+      "related": ["harem", "many", "romance"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "猎艳",
+          "count": 204
+        }
+      ]
+    },
+    {
+      "id": "reunion",
+      "group": "relations",
+      "name": "破镜重圆",
+      "aliases": ["破鏡重圓", "复合文", "旧爱重逢"],
+      "def": "两位曾经分开的角色重新建立亲密关系。",
+      "tip": "重逢只是相见，复合则意味着双方决定重新走到一起。想知道是否包含背叛或第三方，需要另看预警。",
+      "related": ["love", "romance", "slow"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "破镜重圆",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "group": "relations",
+      "name": "性开放",
+      "aliases": ["开放关系题材", "性開放", "开放式关系"],
+      "def": "成人书目里有时描述人物的态度，有时指伴侣共同商定的开放式关系。",
+      "tip": "一个人的观念不等于双方的约定。看简介时可分别留意每个人的意愿、共同边界和信任冲突。",
+      "related": ["swap", "affair", "nts"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "性开放",
+          "count": 3,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "wife",
+      "group": "identity",
+      "name": "人妻",
+      "aliases": ["已婚女性", "人妇", "人妻文", "人妻小说"],
+      "def": "角色身份是已婚女性。它提供婚姻背景，不预告具体关系走向。",
+      "tip": "夫妻日常也能使用人妻标签。若想区分稳定关系、第三方介入和职业生活，要结合纯爱、NTR、OL 等其他线索。",
+      "related": ["mature", "youngwife", "affair"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "人妻",
+          "count": 829
+        }
+      ]
+    },
+    {
+      "id": "mature",
+      "group": "identity",
+      "name": "熟女",
+      "aliases": ["成熟系", "熟龄女性", "熟女文", "熟女小说", "熟妇"],
+      "def": "强调成年女性的成熟气质、生活阅历或年龄感，没有统一年龄分界。",
+      "tip": "熟女可以未婚，也可以已婚。与人妻并列时，一个描述人物气质，另一个描述婚姻状态。职业和情节仍要另看。",
+      "related": ["wife", "lady", "youngwife"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "熟女",
+          "count": 697
+        },
+        {
+          "kind": "categories",
+          "label": "熟女",
+          "count": 106
+        },
+        {
+          "kind": "tags",
+          "label": "熟妇",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "youngwife",
+      "group": "identity",
+      "name": "少妇",
+      "aliases": ["少婦", "年轻已婚女性"],
+      "def": "常指年龄相对年轻的已婚成年女性，强调人生阶段。",
+      "tip": "同一角色也可能被归入人妻。与熟女相比，这个称谓更依赖婚姻语境，不能按字面推算精确年龄。",
+      "related": ["wife", "mature"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "少妇",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "id": "lady",
+      "group": "identity",
+      "name": "御姐",
+      "aliases": ["御姊", "御姐系", "成熟大姐姐"],
+      "def": "成年角色给人独立、成熟或有主见的印象，偏重人设气质。",
+      "tip": "读者可能把御姐和熟女放在一起找。前者经常侧重说话做事的风格，后者更常涉及阅历。两者都不指定婚姻状态。",
+      "related": ["mature", "queen", "office"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "御姐",
+          "count": 37
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "group": "identity",
+      "name": "OL",
+      "aliases": ["Office Lady", "职场女性", "办公室女性", "白领"],
+      "def": "源自 Office Lady，指办公室工作的女性角色。",
+      "tip": "书目里的 OL 可能描述职业或人物造型。想找办公室题材，检查是否有职场线索。只写制服时，职业范围会更宽。",
+      "related": ["uniform", "career", "mature"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "OL",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "heroine",
+      "group": "identity",
+      "name": "女主",
+      "aliases": ["女主角", "女主文", "女性主角"],
+      "def": "故事以女性角色为主角，核心事件围绕她的选择展开。",
+      "tip": "女主是人物在故事中的位置。叙述者可能是旁人，读者定位也可能不同。多位女主共同推动情节时另看多女主。",
+      "related": ["pov", "many", "female"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "女主",
+          "count": 17
+        },
+        {
+          "kind": "categories",
+          "label": "女主",
+          "count": 107
+        }
+      ]
+    },
+    {
+      "id": "queen",
+      "group": "identity",
+      "name": "女王",
+      "aliases": ["女王系", "女王型"],
+      "def": "可能是正式头衔，也可能形容角色在关系里强势、有主导权。",
+      "tip": "如果故事发生在宫廷，先确认它是不是人物职位。在涉及权力关系的题材里，再看双方是否有清楚的约定。",
+      "related": ["lady", "mistress", "sm"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "女王",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "group": "identity",
+      "name": "伪娘",
+      "aliases": ["偽娘", "男扮女装", "女装角色", "男娘"],
+      "def": "部分二次元目录沿用的角色外观标签，多指以女性化造型出现的男性角色。",
+      "tip": "这是特定文化语境里的用语，不宜用来替现实中的人定义身份。与性转相比较，造型改变不要求发生设定层面的转变。",
+      "related": ["dress", "change"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "伪娘",
+          "count": 58
+        },
+        {
+          "kind": "categories",
+          "label": "伪娘",
+          "count": 20
+        },
+        {
+          "kind": "tags",
+          "label": "男娘",
+          "count": 10,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "group": "identity",
+      "name": "年上",
+      "aliases": ["年上文", "年长一方"],
+      "def": "在成年角色的配对中，以年龄较长的一方为观察重点。",
+      "tip": "标记可能跟随作者选择的主角或配对顺序。看清它修饰哪一方，才能区分年上和年下。",
+      "related": ["younger", "mature", "lady"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "年上",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "younger",
+      "group": "identity",
+      "name": "年下",
+      "aliases": ["年下文", "年纪较轻的一方"],
+      "def": "在成年人的感情线中，相对年轻的一方受到关注。",
+      "tip": "相差一岁和相差十岁都可能这样标。这个词不指定年龄差，也不说明哪一方在关系里更主动。",
+      "related": ["older", "reverse", "contrast"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "年下",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "group": "structure",
+      "name": "1v1",
+      "aliases": ["1V1", "一对一", "单一配对", "1对1", "双人感情线"],
+      "def": "感情主线集中在一对角色。这里的 1v1 说配对结构，不是竞技对战。",
+      "tip": "有些作者按最终配对标记，有些按全程关系标记。若你在意中途是否出现其他关系，留意简介里的时间范围。",
+      "related": ["np", "love", "nogreen"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "1v1",
+          "count": 348
+        }
+      ]
+    },
+    {
+      "id": "np",
+      "group": "structure",
+      "name": "NP",
+      "aliases": ["多人关系", "多角关系", "NP文", "多人配对"],
+      "def": "在小说标签里通常表示有超过两人参与核心亲密关系或感情线。",
+      "tip": "这个缩写没有把具体人数、角色性别或结局写清楚。群像只是多个人物有叙事分量，不能直接推断成 NP。",
+      "related": ["one", "harem", "many"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "NP",
+          "count": 388
+        }
+      ]
+    },
+    {
+      "id": "harem",
+      "group": "structure",
+      "name": "后宫",
+      "aliases": ["后宫文", "後宮", "后宫向", "后宫小说"],
+      "def": "多条感情线围绕一名核心人物展开。历史背景里也可能指宫廷空间。",
+      "tip": "先分清宫廷地点与关系结构。多位女性参与主要剧情也可能只是群像，只有叙事明确指向感情线时，才适合与后宫对照。",
+      "related": ["many", "np", "nogreen"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "后宫",
+          "count": 783
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "group": "structure",
+      "name": "多女主",
+      "aliases": ["多女主文", "复数女主"],
+      "def": "不止一位女性角色承担主线，角色之间的分量可以相近，也可以不同。",
+      "tip": "双女主可能共同解谜、彼此竞争或建立感情。只凭人数无法确定配对关系。需要结合百合、后宫或剧情等标签判断。",
+      "related": ["harem", "gl", "heroine"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "多女主",
+          "count": 18,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "gl",
+      "group": "structure",
+      "name": "百合",
+      "aliases": ["GL", "Girls Love", "Yuri", "百合文", "女女"],
+      "def": "以女性角色之间的情感或恋爱关系为关注点，具体范围随社区而变。",
+      "tip": "有的书目把情感羁绊也收进百合，有的只标明确恋爱线。要区分作品适读年龄，仍要看分级和内容说明。",
+      "related": ["one", "love", "many"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "百合",
+          "count": 158
+        },
+        {
+          "kind": "categories",
+          "label": "百合",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "bl",
+      "group": "structure",
+      "name": "耽美",
+      "aliases": ["BL", "Boys Love", "男男", "耽美文"],
+      "def": "常指以男性角色之间的情感或恋爱为中心的创作。",
+      "tip": "BL 与耽美在书目中有不少交集，具体使用习惯随语言和社区变化。它们都不能单独说明角色人数、情节尺度或结局。",
+      "related": ["one", "np", "love"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "耽美",
+          "count": 13,
+          "link": true
+        },
+        {
+          "kind": "categories",
+          "label": "耽美",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "group": "structure",
+      "name": "单女主",
+      "aliases": ["單女主", "单一女主", "单女主文"],
+      "def": "书目明确将一位女性角色放在主角位置，或指只有一条主要的女主感情线。",
+      "tip": "一个故事可以有一位女主、几条不同的感情线。确定人物数量之后，想知道配对数量还要看 1v1 或 NP。",
+      "related": ["one", "many", "heroine"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "单女主",
+          "count": 5,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "dual",
+      "group": "structure",
+      "name": "双女主",
+      "aliases": ["雙女主", "两位女主"],
+      "def": "故事围绕两位女性主角共同展开，可能交替叙述，也可能让两条主线最终汇合。",
+      "tip": "搭档、对手和情侣都可能构成双女主。要确认是否有女性之间的爱情线，可以再查百合或 GL。",
+      "related": ["many", "gl", "pov"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "双女主",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "group": "structure",
+      "name": "多人",
+      "aliases": ["多人向", "多角色互动"],
+      "def": "强调同一情节中存在多位重要参与者，关系形态要结合其他标签判断。",
+      "tip": "一部群像作品可以分别描写几对恋人。看见多人标签时，先分清指的是出场人数还是一段关系的参与人数。",
+      "related": ["np", "many", "harem"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "多人",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "group": "structure",
+      "name": "同性",
+      "aliases": ["同性向", "同性情感"],
+      "def": "书目用来概括同性角色之间的亲密感情，范围比特定配对词更广。",
+      "tip": "百合、耽美各自带有创作类型的含义。只按同性这一项检索，可能同时见到不同体裁、视角和感情走向。",
+      "related": ["gl", "bl", "one"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "同性",
+          "count": 2,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "couple",
+      "group": "structure",
+      "name": "情侣",
+      "aliases": ["情侶", "恋人关系"],
+      "def": "指书目以已经建立恋爱关系的人物为线索。",
+      "tip": "既有关系是人物的起点之一。相处是否稳定、有没有误会或第三方，需要结合纯爱、无绿或出轨等标签另看。",
+      "related": ["love", "affair", "one"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "情侣",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "r18",
+      "group": "notice",
+      "name": "R18",
+      "aliases": ["18X", "R-18", "18禁", "十八禁", "18+", "成人向", "限制级", "成人小说"],
+      "def": "表示面向成年读者的分级或提示。年龄标记和题材标签承担不同作用。",
+      "tip": "搜 18X 或 R-18 可以先定位等级，再用题材判断内容。分级标准因平台而异，页面上的年龄限制、内容警告和当地要求仍然适用。",
+      "related": ["h", "ratingg", "level"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "R18",
+          "count": 23
+        },
+        {
+          "kind": "tags",
+          "label": "18X",
+          "count": 1,
+          "link": true
+        },
+        {
+          "kind": "tags",
+          "label": "R-18",
+          "count": 58
+        },
+        {
+          "kind": "tags",
+          "label": "成人向",
+          "count": 1,
+          "link": true
+        },
+        {
+          "kind": "tags",
+          "label": "成人小说",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "group": "notice",
+      "name": "H文",
+      "aliases": ["H小说", "成人文学", "成人向小说", "情色小说", "肉文"],
+      "def": "中文网络书目常用的成人向文字作品统称。这个称呼本身没有统一的量化标准。",
+      "tip": "有的读者用它指含成人片段的作品，有的专指以这些内容为主的文本。先区分篇幅占比、叙事重点与年龄分级。",
+      "related": ["r18", "level", "light"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "H文",
+          "count": 2
+        },
+        {
+          "kind": "tags",
+          "label": "肉文",
+          "count": 4,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "ratingg",
+      "group": "notice",
+      "name": "R18G",
+      "aliases": ["R-18G", "猎奇分级", "R18-G"],
+      "def": "在部分创作平台上，G 提示血腥、暴力或猎奇等可能引起强烈不适的内容。",
+      "tip": "它和常见的 R18 标记区分的是限制原因。不能简单把 G 理解成同一类内容的更高一档。不同平台的适用范围还要查各自说明。",
+      "related": ["r18", "heavy", "dark"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "R18G",
+          "count": 6,
+          "link": true
+        },
+        {
+          "kind": "tags",
+          "label": "R-18G",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "group": "notice",
+      "name": "高H",
+      "aliases": ["高H文", "重H", "H向", "成人描写占比高"],
+      "def": "非正式强度标签，可能指成人段落占比高，也可能指描写较直接。",
+      "tip": "有人按出现次数判断，有人按篇幅判断。同一标签下的阅读体验并不一致，剧情比重和敏感题材需要分开看。",
+      "related": ["h", "light", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "高H",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "group": "notice",
+      "name": "微肉",
+      "aliases": ["微H", "轻H", "少量成人描写"],
+      "def": "通常用来提示成人向片段相对少，主线可能仍以感情或情节为主。",
+      "tip": "“微”是作者或整理者的相对判断。它不会取消年龄限制，也没有说明每一章都很轻。对某类内容敏感时仍要核对预警。",
+      "related": ["level", "h", "r18"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "微肉",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "id": "heavy",
+      "group": "notice",
+      "name": "重口",
+      "aliases": ["重口味", "重口文", "强烈内容提示"],
+      "def": "笼统提示某些内容可能令读者强烈不适。它常描述题材强度或心理感受。",
+      "tip": "高 H 说的可能是出现频率，重口更多是接受程度。看到笼统提示却找不到细项时，谨慎的做法是先跳过。",
+      "related": ["ratingg", "dark", "level"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "重口",
+          "count": 215
+        },
+        {
+          "kind": "categories",
+          "label": "重口",
+          "count": 60
+        }
+      ]
+    },
+    {
+      "id": "sm",
+      "group": "notice",
+      "name": "SM",
+      "aliases": ["S/M", "施虐与受虐", "SM文"],
+      "def": "在成人小说书目中用于标注涉及施受关系、角色权力或特定偏好的主题。",
+      "tip": "它没有说明互动是否出于双方自愿。愿意阅读某种设定与现实中的同意无关。需要区分时可再核对 BDSM 和相关内容提示。",
+      "related": ["bdsm", "train", "heavy"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "SM",
+          "count": 236
+        }
+      ]
+    },
+    {
+      "id": "bdsm",
+      "group": "notice",
+      "name": "BDSM",
+      "aliases": ["B/D", "D/s", "S/M"],
+      "def": "一个涵盖束缚、规则、支配与臣服等不同主题的统称。",
+      "tip": "单独标注 BDSM 并不表示作品同时涉及所有主题。想了解人物关系，先看是否说明了自愿、界限与可以撤回的约定。",
+      "related": ["sm", "train", "bind"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "bdsm",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "group": "notice",
+      "name": "调教",
+      "aliases": ["調教", "调教文", "规则关系"],
+      "def": "成人题材里常指人物之间围绕规训、规则和权力差异展开的情节。",
+      "tip": "它在其他语境里也有训练或调试的意思。作为成人书目预警，标签未说明自愿与否，不能以此代替更具体的内容说明。",
+      "related": ["sm", "bdsm", "lower"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "调教",
+          "count": 1498
+        },
+        {
+          "kind": "categories",
+          "label": "调教",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "id": "dark",
+      "group": "notice",
+      "name": "暗黑",
+      "aliases": ["黑暗", "暗黑向", "黑暗系"],
+      "def": "偏压抑的叙事气氛或带有较强道德冲突的设定。",
+      "tip": "作品可能靠环境与心理制造压迫感，也可能涉及伤害情节。只想了解结局倾向时，先看有无另行标注，别从暗黑直接推断悲剧。",
+      "related": ["heavy", "ratingg", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "暗黑",
+          "count": 76
+        },
+        {
+          "kind": "categories",
+          "label": "黑暗",
+          "count": 18,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "pureh",
+      "group": "notice",
+      "name": "纯肉",
+      "aliases": ["純肉", "纯H", "纯肉文"],
+      "def": "口语化的内容比重提示，表示成人向描写通常占据主要篇幅。",
+      "tip": "高H 多强调比重高，纯肉往往还暗示情节较少。两者都没有统一比例，也不能直接推算字数。",
+      "related": ["level", "h", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "纯肉",
+          "count": 5,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "nonh",
+      "group": "notice",
+      "name": "非H",
+      "aliases": ["无H", "無H", "清水向"],
+      "def": "作者或整理者认为某篇作品缺少明显成人描写时使用的提示。",
+      "tip": "成人站上的单篇标记可能仅适用于某个版本、某一章或某个选段。整站的年龄限制依然有效。",
+      "related": ["light", "h", "r18"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "非H",
+          "count": 6,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "exposure",
+      "group": "notice",
+      "name": "露出",
+      "aliases": ["公开场景题材", "露出题材"],
+      "def": "一类与隐私边界和公共场景有关的成人题材提示。",
+      "tip": "这类内容可能涉及旁观者的意愿和隐私。标签没有交代所有人都同意，介意隐私冲突时应先看具体预警。",
+      "related": ["heavy", "r18", "contrast"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "露出",
+          "count": 202
+        }
+      ]
+    },
+    {
+      "id": "hypnosis",
+      "group": "notice",
+      "name": "催眠",
+      "aliases": ["催眠文", "催眠题材", "暗示设定"],
+      "def": "以虚构的暗示或意识改变推动人物选择的情节设定。",
+      "tip": "人物能否自主决定是理解这类冲突的关键。不可自主选择或无法表达意愿，都不能视为同意。",
+      "related": ["dark", "train", "system"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "催眠",
+          "count": 192
+        }
+      ]
+    },
+    {
+      "id": "obey",
+      "group": "notice",
+      "name": "服从",
+      "aliases": ["服從", "臣服", "服从关系"],
+      "def": "标明故事把某个角色遵守指令或约定作为人物关系的一部分。",
+      "tip": "主仆可以只是身份称呼，服从更多描述人物的行为。即使有事先约定，也不能据此推断角色放弃了说停的权利。",
+      "related": ["mistress", "bdsm", "train"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "服从",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "uniform",
+      "group": "style",
+      "name": "制服",
+      "aliases": ["制服系", "职业装", "制服题材"],
+      "def": "服饰与某种职业、团体或角色身份有关。这里讨论的是成年角色的装束。",
+      "tip": "职业制服、角色扮演和日常正装经常被放在一起。先看人物是在真实工作场景中，还是临时换了装束，再选择更具体的词。",
+      "related": ["office", "cosplay", "silk"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "制服",
+          "count": 596
+        }
+      ]
+    },
+    {
+      "id": "silk",
+      "group": "style",
+      "name": "丝袜",
+      "aliases": ["絲襪", "丝袜文", "丝袜题材"],
+      "def": "把袜类服饰作为人物造型或偏好线索的标签，没有限定颜色。",
+      "tip": "搜黑丝只覆盖其中一种颜色。若你想区分角色身份，丝袜本身不能说明角色从事什么职业，需和 OL、制服等词分开看。",
+      "related": ["black", "white", "heels"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "丝袜",
+          "count": 526
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "group": "style",
+      "name": "黑丝",
+      "aliases": ["黑絲", "黑色丝袜", "黑色絲襪"],
+      "def": "通常是黑色丝袜的简称，指向装束的颜色和材质。",
+      "tip": "这类缩写也可能用来写人物日常穿搭。与制服、职场题材有交集，却不能由此判断角色一定是办公室职员。",
+      "related": ["silk", "white", "office"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "黑丝",
+          "count": 34
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "group": "style",
+      "name": "白丝",
+      "aliases": ["白絲", "白色丝袜", "白色絲襪"],
+      "def": "通常指白色袜类装束，在服饰标签里和黑丝并列。",
+      "tip": "只提供造型线索。颜色不能说明人物年龄或身份，年龄不明确的内容不要据此推定为成年人题材。",
+      "related": ["silk", "black", "cosplay"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "白丝",
+          "count": 28
+        }
+      ]
+    },
+    {
+      "id": "heels",
+      "group": "style",
+      "name": "高跟鞋",
+      "aliases": ["高跟", "鞋履", "Heels"],
+      "def": "强调鞋履造型的服饰标签，常用来补充整套穿搭的视觉细节。",
+      "tip": "高跟鞋和 OL 一起出现，可能只是一套职业搭配。它与针对身体特征的偏好是不同层面的描述。",
+      "related": ["silk", "office", "foot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "高跟鞋",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "id": "foot",
+      "group": "style",
+      "name": "足控",
+      "aliases": ["足部偏好", "恋足", "足控文"],
+      "def": "指读者或角色对足部特征的特定偏好，在成人书目里也作内容提示。",
+      "tip": "它与鞋袜题材可能重合，但范围不同。若只关心服装或希望避开特定偏好，最好分开检查这两组词。",
+      "related": ["heels", "silk"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "足控",
+          "count": 41
+        },
+        {
+          "kind": "tags",
+          "label": "恋足",
+          "count": 88,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "cosplay",
+      "group": "style",
+      "name": "角色扮演",
+      "aliases": ["Cosplay", "Cos", "角色装扮"],
+      "def": "扮演特定人物或临时进入一个身份。有的书目强调服装还原，有的强调互动设定。",
+      "tip": "同人是作品与原有文本的关系，角色扮演是人物在故事中的行为。原创故事同样可以用到角色扮演。",
+      "related": ["uniform", "fan", "dress"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "角色扮演",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "dress",
+      "group": "style",
+      "name": "女装",
+      "aliases": ["女裝", "女装文", "男扮女装"],
+      "def": "在角色标签中常指人物穿着通常被归为女性风格的服饰。",
+      "tip": "服装改变与身体设定改变需要分开。单看女装不能判断角色认同、感情对象或情节尺度。",
+      "related": ["cross", "change", "cosplay"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "女装",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "group": "style",
+      "name": "性转",
+      "aliases": ["性別轉換", "性转文", "性别转换", "TS", "变身"],
+      "def": "创作把人物的性别设定改写，或描写人物在故事中经历相关变化。",
+      "tip": "开篇就采用另一套设定，与中途发生转变，是两种不同的叙事方法。女装则可能只涉及穿着。",
+      "related": ["dress", "cross", "fan"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "性转",
+          "count": 75
+        },
+        {
+          "kind": "tags",
+          "label": "TS",
+          "count": 4
+        },
+        {
+          "kind": "tags",
+          "label": "变身",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "bind",
+      "group": "style",
+      "name": "捆绑",
+      "aliases": ["绳缚", "束缚", "綁縛"],
+      "def": "成人题材中与身体活动受限有关的内容预警。",
+      "tip": "它只指出一种情节要素，无法说明角色是否自愿、处境是否安全。想避开受限情节时，也应查看权力关系相关提示。",
+      "related": ["sm", "bdsm", "train"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "捆绑",
+          "count": 57
+        },
+        {
+          "kind": "tags",
+          "label": "束缚",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "id": "mistress",
+      "group": "style",
+      "name": "主仆",
+      "aliases": ["主從", "主从关系", "主僕"],
+      "def": "故事中人物存在主人与侍从等身份差别，也可能是双方约定的角色设定。",
+      "tip": "身份高低、实际叙事主导权和个人意愿需要分别判断。历史背景里的主仆关系不必然属于成人主题。",
+      "related": ["lower", "queen", "train"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "主仆",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "maid",
+      "group": "style",
+      "name": "女仆",
+      "aliases": ["女僕", "侍女", "Maid"],
+      "def": "人物以成年家务服务者、侍从或相应装扮出现。",
+      "tip": "角色职业、女仆装与主仆设定经常重合，也能各自成立。只想找服装主题时先看制服和角色扮演。",
+      "related": ["mistress", "uniform", "cosplay"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "女仆",
+          "count": 6,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "qipao",
+      "group": "style",
+      "name": "旗袍",
+      "aliases": ["旗袍装", "旗袍题材", "旗袍系"],
+      "def": "以特定款式的中式服装作为人物造型或场景线索。",
+      "tip": "旗袍可以出现在现代职场、舞台或复古场景里。仅凭服装难以确定时代背景，更不能确定职业。",
+      "related": ["uniform", "cosplay", "old"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "旗袍",
+          "count": 3,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "plot",
+      "group": "telling",
+      "name": "剧情",
+      "aliases": ["剧情向", "剧情文", "劇情向", "情节流"],
+      "def": "整理者认为人物动机、事件发展或情节推进值得单独标记。",
+      "tip": "它不是字数占比或质量评分。成人场景较多的作品也可以有完整主线。若想找节奏慢的故事，另查慢热。",
+      "related": ["slow", "level", "light"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "剧情",
+          "count": 1352
+        }
+      ]
+    },
+    {
+      "id": "pov",
+      "group": "telling",
+      "name": "女性视角",
+      "aliases": ["女视角", "女性向叙述", "女性視角"],
+      "def": "读者主要透过女性角色的观察和感受理解故事，既可以用第一人称，也可以用第三人称。",
+      "tip": "判断时可问，读者最先知道谁的想法。女主是在问谁推动故事，女性视角是在问借谁的眼睛看。",
+      "related": ["heroine", "female", "many"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "女性视角",
+          "count": 119
+        }
+      ]
+    },
+    {
+      "id": "female",
+      "group": "telling",
+      "name": "适合女生",
+      "aliases": ["女性向", "女频", "女生向", "适合女性读者"],
+      "def": "整理者对作品受众的主观判断。成人目录里的这一标记只面向成年女性。",
+      "tip": "女性向、女频和“适合女生”来自不同的分类习惯。不要用受众标签推断叙述者的性别，也不能代替分级。",
+      "related": ["pov", "heroine", "sweet"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "适合女生",
+          "count": 688
+        },
+        {
+          "kind": "tags",
+          "label": "女频",
+          "count": 8,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "sweet",
+      "group": "telling",
+      "name": "甜文",
+      "aliases": ["甜宠", "甜向", "甜寵文"],
+      "def": "用来提示亲密关系中的愉快互动和正面情绪占较大比重。",
+      "tip": "甜文仍可能在开头或中间出现冲突。想知道感情是否专一，区分 1v1、无绿与纯爱会更有帮助。",
+      "related": ["love", "slow", "one"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "甜文",
+          "count": 113
+        },
+        {
+          "kind": "tags",
+          "label": "甜宠",
+          "count": 1,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "group": "telling",
+      "name": "慢热",
+      "aliases": ["慢熱", "慢热文", "慢节奏"],
+      "def": "主线关系或关键设定需要较长铺垫，前期常把篇幅留给人物和环境。",
+      "tip": "慢热描述进入主要情节的速度。短篇也可能慢热，长篇也可能开场就有强冲突，不能把节奏和篇幅混用。",
+      "related": ["plot", "short", "long"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "慢热",
+          "count": 2,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "group": "telling",
+      "name": "爽文",
+      "aliases": ["爽感", "爽文向", "爽点"],
+      "def": "阅读满足感常来自人物达成目标、局势逆转或连续获得正向反馈。",
+      "tip": "它描述读者预期的节奏和情绪，不是具体的亲密关系类型。和系统、重生并列时，可分别理解机制与阅读体验。",
+      "related": ["system", "rebirth", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "爽文",
+          "count": 311
+        }
+      ]
+    },
+    {
+      "id": "agency",
+      "group": "telling",
+      "name": "大女主",
+      "aliases": ["女强", "女強", "强女主", "事业型女主"],
+      "def": "突出女性角色掌控资源、作决定和推动故事的能力。",
+      "tip": "工作能力、社会地位与亲密关系中的互动方式可以完全不同。只看女强不能判断角色如何与伴侣相处。",
+      "related": ["heroine", "reverse", "career"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "大女主",
+          "count": 2,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "group": "world",
+      "name": "都市",
+      "aliases": ["都市成人小说", "都市H文", "都市言情", "都市文"],
+      "def": "故事落在当代城市生活中，职场、社交和家庭关系常在同一背景下交织。",
+      "tip": "都市先说明生活环境。若要区分已婚角色、办公室关系和人物反差，可以再对照人妻、OL 和反差。",
+      "related": ["career", "office", "wife"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "都市",
+          "count": 635
+        },
+        {
+          "kind": "categories",
+          "label": "都市",
+          "count": 1531
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "group": "world",
+      "name": "职场",
+      "aliases": ["职场文", "办公室题材", "辦公室", "職場"],
+      "def": "公司、行业或工作关系推动情节。人物的职业身份与选择会相互影响。",
+      "tip": "只出现白领装扮不一定有职场主线。先看工作本身是否造成冲突，再判断它和都市题材的关系。",
+      "related": ["office", "city", "agency"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "职场",
+          "count": 63
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "group": "world",
+      "name": "同人",
+      "aliases": ["同人文", "同人小说", "二次创作", "二创", "R18同人"],
+      "def": "以已有角色或世界观为起点重新创作。成人向同人还需要单独核对人物年龄和内容分级。",
+      "tip": "同人说明创作来源，原作的分级不自动适用于改写。转载与原文搬运也不能单凭同人标记取得授权。",
+      "related": ["cosplay", "crossworld", "change"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "同人",
+          "count": 240
+        },
+        {
+          "kind": "categories",
+          "label": "同人",
+          "count": 481
+        },
+        {
+          "kind": "tags",
+          "label": "同人小说",
+          "count": 2,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "crossworld",
+      "group": "world",
+      "name": "综漫",
+      "aliases": ["綜漫", "跨作品同人", "动漫同人"],
+      "def": "把多个动漫作品的角色或设定放进同一故事，常作为同人的细分。",
+      "tip": "单一作品的同人不一定属于综漫。跨世界旅行也可能采用全新设定，是否属于综漫要看实际引用的作品。",
+      "related": ["fan", "portal", "world"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "综漫",
+          "count": 16,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "old",
+      "group": "world",
+      "name": "古风",
+      "aliases": ["古風", "古风文", "古代言情", "古风成人小说"],
+      "def": "主要以古代风貌、称谓、服饰和礼俗营造氛围，不一定对应具体朝代。",
+      "tip": "宫廷称谓可能表示人物职位，后宫也可能只是地理空间。想区分情感结构与时代背景，需要另看配对标签。",
+      "related": ["history", "swords", "harem"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "古风",
+          "count": 189
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "group": "world",
+      "name": "历史",
+      "aliases": ["历史架空", "历史文", "歷史", "古代背景"],
+      "def": "时代事件、制度或历史人物构成重要背景。虚构书目不等同史料。",
+      "tip": "历史架空会有意改动事实或时间线。古风有时只使用服饰与语言，历史题材通常更关心具体时代怎样影响人物。",
+      "related": ["old", "portal", "swords"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "历史",
+          "count": 59,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "swords",
+      "group": "world",
+      "name": "武侠",
+      "aliases": ["武俠", "江湖文", "武侠成人小说", "武侠H文"],
+      "def": "以武林和江湖关系为叙事环境。门派、师承和阵营可能限制人物选择。",
+      "tip": "同一条目可以既标武侠也标 NTL。前者描述人物所处的世界，后者提醒读者留意感情线的叙述位置。",
+      "related": ["old", "xian", "ntl"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "武侠",
+          "count": 62
+        },
+        {
+          "kind": "categories",
+          "label": "武侠",
+          "count": 204
+        }
+      ]
+    },
+    {
+      "id": "magic",
+      "group": "world",
+      "name": "玄幻",
+      "aliases": ["玄幻成人小说", "玄幻H文", "东方玄幻"],
+      "def": "架空世界常设有独特的力量体系与成长路径，设定不一定沿用传统神话。",
+      "tip": "“玄幻后宫”和“玄幻纯爱”共享大背景，配对结构却未必接近。先拆开世界设定与关系词，再看是否符合偏好。",
+      "related": ["xian", "fantasy", "harem"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "玄幻",
+          "count": 296
+        },
+        {
+          "kind": "categories",
+          "label": "玄幻",
+          "count": 562
+        }
+      ]
+    },
+    {
+      "id": "xian",
+      "group": "world",
+      "name": "仙侠",
+      "aliases": ["修仙", "修真", "仙俠", "仙侠成人小说"],
+      "def": "以修行、宗门或成仙等目标组织世界，人物的身份与修行阶段经常相互关联。",
+      "tip": "“道侣”可以是世界里的关系称谓，不能据此认定为单一配对。还需看关系是否变化、书目怎样标记。",
+      "related": ["magic", "swords", "one"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "仙侠",
+          "count": 4,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "group": "world",
+      "name": "奇幻",
+      "aliases": ["西幻", "西方奇幻", "奇幻成人小说"],
+      "def": "常见架空世界、魔法或想象中的族群。它标记世界运行方式，不限定关系类型。",
+      "tip": "奇幻与异世界经常并列。前者强调设定特征，后者强调现有生活之外的世界，故事也可以直接从那里开始。",
+      "related": ["world", "magic", "adventure"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "奇幻",
+          "count": 238
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "group": "world",
+      "name": "异世界",
+      "aliases": ["異世界", "异界", "异世", "Isekai"],
+      "def": "故事发生在与角色原本生活或现实经验不同的世界。",
+      "tip": "异世界提供舞台，穿越提供进入舞台的方法。若角色生来就生活在这个世界，作者也可能使用异世界标签。",
+      "related": ["portal", "fantasy", "crossworld"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "异世界",
+          "count": 143
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "group": "world",
+      "name": "穿越",
+      "aliases": ["穿越文", "穿越H文", "时空穿越"],
+      "def": "主角跨越时代或世界，面对新的身份、社会秩序和人际关系。",
+      "tip": "若故事回到本人过去的时间点，常会同时看到重生。若去了另一个世界，则需要再看异世界或历史背景。",
+      "related": ["rebirth", "world", "history"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "穿越",
+          "count": 129
+        },
+        {
+          "kind": "categories",
+          "label": "穿越",
+          "count": 175
+        }
+      ]
+    },
+    {
+      "id": "rebirth",
+      "group": "world",
+      "name": "重生",
+      "aliases": ["重生文", "重来一次", "重生题材"],
+      "def": "人物重新开始一段人生，往往保留原来的经历或记忆。",
+      "tip": "书目里的“重生”可能回到过去，也可能进入全新身份。与穿越并列时，重点看人物记得哪些事、从哪里重新开始。",
+      "related": ["portal", "fast"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "重生",
+          "count": 21,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "group": "world",
+      "name": "系统",
+      "aliases": ["系统文", "系统流", "任務系統", "系统H文"],
+      "def": "人物面对由任务、条件或奖励组成的一套规则，规则会改变可选行动。",
+      "tip": "系统标记只能说明故事机制。任务涉及的关系与冲突还要看其他标签，不能由“系统”推断人物是否自愿。",
+      "related": ["fast", "portal", "contrast"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "系统",
+          "count": 151
+        },
+        {
+          "kind": "categories",
+          "label": "系统",
+          "count": 135
+        }
+      ]
+    },
+    {
+      "id": "sf",
+      "group": "world",
+      "name": "科幻",
+      "aliases": ["科幻文", "未来都市", "赛博题材"],
+      "def": "技术、未来社会或科学假设改变了人物生活与关系的条件。",
+      "tip": "科幻成人向可能讨论身份、记忆与虚拟世界。与系统文比较，重点看技术假设是否是故事核心，还是只提供任务界面。",
+      "related": ["system", "city", "fantasy"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "科幻",
+          "count": 26
+        },
+        {
+          "kind": "categories",
+          "label": "科幻",
+          "count": 53
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "group": "world",
+      "name": "乡村",
+      "aliases": ["鄉村", "乡土文", "乡村成人小说"],
+      "def": "把成年角色置于村镇等熟人社会中，家庭关系与地方生活常是叙事线索。",
+      "tip": "环境标签不规定人物关系。都市与乡村可同时出现，例如人物在两处生活之间往返，主要矛盾也可能随之改变。",
+      "related": ["city", "romance", "wife"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "乡村",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "id": "romance",
+      "group": "world",
+      "name": "言情",
+      "aliases": ["言情文", "成人言情", "言情小说"],
+      "def": "以感情发展为重要叙事线索，背景可以是都市、古代或架空世界。",
+      "tip": "言情表示故事重心。纯爱强调感情取向，甜文强调情绪体验。一个言情故事可以包含曲折关系或悲剧结局。",
+      "related": ["love", "sweet", "city"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "言情",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "adventure",
+      "group": "world",
+      "name": "冒险",
+      "aliases": ["冒險", "冒险文"],
+      "def": "探索陌生地点、完成任务或面对危险是推动情节的重要方式。",
+      "tip": "角色共同经历冒险不等于一定组成感情配对。看重人物关系时，可以继续查看 1v1、多女主或剧情标签。",
+      "related": ["world", "fantasy", "plot"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "冒险",
+          "count": 24,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "ability",
+      "group": "world",
+      "name": "异能",
+      "aliases": ["異能", "超能力", "异能小说"],
+      "def": "角色有超出常人的特殊能力，故事随之设置相应的限制或代价。",
+      "tip": "都市背景也能容纳异能。若能力和任务、奖励或面板绑定，还可以同时出现系统标签。",
+      "related": ["system", "city", "sf"],
+      "entries": [
+        {
+          "kind": "categories",
+          "label": "异能",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "novella",
+      "group": "world",
+      "name": "轻小说",
+      "aliases": ["輕小說", "R18轻小说", "成人轻小说", "轻文库"],
+      "def": "按出版或创作习惯描述作品风格，常见角色驱动的故事和对话。",
+      "tip": "“轻”没有规定作品的字数和年龄等级。多卷连载的轻小说可以属于长篇，也能另外附有 R18 提示。",
+      "related": ["long", "r18", "fan"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "轻小说",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "group": "length",
+      "name": "短篇",
+      "aliases": ["短篇成人小说", "短篇H文", "短篇小说"],
+      "def": "通常集中在一个事件、一段关系或一次转折，适合按单个故事理解。",
+      "tip": "合集可能包含多篇短作，所以整条书目的字数未必少。短篇描述结构或篇幅，不代表成人描写程度低。",
+      "related": ["medium", "collection", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "短篇",
+          "count": 530
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "group": "length",
+      "name": "中篇",
+      "aliases": ["中篇H文", "中篇成人小说", "中篇小说"],
+      "def": "篇幅处于短篇和长篇之间，往往有空间写出多次关系变化或一个较完整的故事阶段。",
+      "tip": "平台之间没有通用的字数阈值。同样十章的两本书，章长可能相差很多，比较时最好同时看总字数。",
+      "related": ["short", "long"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "中篇",
+          "count": 1953
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "group": "length",
+      "name": "长篇",
+      "aliases": ["長篇", "长篇成人小说", "长篇H文", "长篇小说"],
+      "def": "通常存在较长的故事进程，可能跨越多段人物关系或多个阶段。",
+      "tip": "长篇不等于连载。大部头可以已完结，持续更新的条目也可能只有几章。先看总字数，再核对目录状态。",
+      "related": ["medium", "collection", "slow"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "长篇",
+          "count": 2809
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "group": "length",
+      "name": "合集",
+      "aliases": ["文集", "短篇集", "系列合集"],
+      "def": "一条目录记录收纳多篇作品、多个片段或多个版本。",
+      "tip": "合集的标签可能取自不同篇目。比如 NTR 与 NTL 同时出现，可能分别属于两个故事，不能据此断言每一篇都有两种视角。",
+      "related": ["short", "ntl", "ntr"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "合集",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "group": "length",
+      "name": "完结",
+      "aliases": ["完結", "已完结", "完本"],
+      "def": "目录或作者标记某部作品的主要内容已经结束。",
+      "tip": "正文结束后仍可能更新番外。一个分卷的完结也未必代表整套系列都已结束，需确认标记指向的范围。",
+      "related": ["ongoing", "collection", "long"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "完结",
+          "count": 4,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "group": "length",
+      "name": "连载",
+      "aliases": ["連載", "连载中", "更新中"],
+      "def": "作品按章节陆续发布，目录在某次更新时将它列为尚在进行。",
+      "tip": "这项标记没有更新频率的承诺。判断一份目录是否还跟进，需要看最后一次更新日期和版本说明。",
+      "related": ["done", "long", "medium"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "连载",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "group": "length",
+      "name": "原创",
+      "aliases": ["原創", "原创小说", "原创文"],
+      "def": "书目将作品的主要人物或世界设定标作作者独立创作。",
+      "tip": "同人也可能有作者新写的人物。看它是否依赖一个已有世界，再分辨创作来源与内容题材。标签本身无法证明授权状态。",
+      "related": ["fan", "translated", "plot"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "原创",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "id": "translated",
+      "group": "length",
+      "name": "翻译",
+      "aliases": ["翻譯", "译文", "译作", "翻译作品"],
+      "def": "指书目中的文本从另一种语言译来，重点是语言版本。",
+      "tip": "同一个原作可以有不同译名、章节划分和完成进度。核对书目时要留意原名、译者、卷号和更新时间。",
+      "related": ["original", "done", "collection"],
+      "entries": [
+        {
+          "kind": "tags",
+          "label": "翻译",
+          "count": 6,
+          "link": true
+        },
+        {
+          "kind": "tags",
+          "label": "翻译作品",
+          "count": 2,
+          "link": true
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "keys": ["ntr", "ntl"],
+      "title": "NTR 和 NTL 的视角差在哪？",
+      "example": "把人物暂时叫作甲、乙、丙。甲与乙已有关系，丙介入。跟随甲理解这段关系怎样改变，常会看到 NTR。跟随丙进入同一件事，中文目录中常会出现 NTL。",
+      "tip": "看主角是谁，再看谁的感受占了主要篇幅。多视角合集可以同时带这两个标签。"
+    },
+    {
+      "keys": ["wife", "mature"],
+      "title": "人妻和熟女，哪个说明婚姻状态？",
+      "example": "一位有丰富工作经验、从未结婚的成年角色，可能符合熟女的人设。另一位新婚角色可能标作人妻。二者的交集存在，但不能直接替换。",
+      "tip": "关心婚姻背景看人妻，关心人物气质看熟女。两项都不说明是不是有第三方。"
+    },
+    {
+      "keys": ["love", "nogreen"],
+      "title": "纯爱、无绿和 1v1 有什么区别？",
+      "example": "纯爱侧重感情表达，无绿是对背叛情节的排除说明，1v1 说的是配对结构。一个故事可以只写一对角色，却仍然着重描写两人的猜忌。",
+      "tip": "把喜欢的感情基调、希望避开的情节和接受的配对人数分别列出，逐项检查。"
+    },
+    {
+      "keys": ["np", "harem"],
+      "title": "NP 和后宫是同一类小说吗？",
+      "example": "围绕同一个核心人物展开的多条感情线，常被标成后宫。几位人物各自有联系、没有单一中心时，作者也可能使用 NP。",
+      "tip": "NP 通常先说明人数。要画出关系图，还得看有没有中心人物和固定配对。"
+    },
+    {
+      "keys": ["one", "many"],
+      "title": "1v1 和多女主能同时成立吗？",
+      "example": "可以。假设两名成年女性轮流担任调查主角，其中一人另有固定感情线。叙事中心有两个，主线配对仍可以是一对一。",
+      "tip": "分别数推动故事的人和参与主要感情线的人，不要把两个数字当成一回事。"
+    },
+    {
+      "keys": ["pov", "heroine"],
+      "title": "女性视角、女主和女频怎么分？",
+      "example": "一部小说可以通过旁观者的日记来写一位女主的决定。主角、日记的执笔者与作者预计的读者分别是三件事。",
+      "tip": "找女主看谁在改变局势。找女性视角看通过谁的感受进入故事。女频则要结合站点栏目。"
+    },
+    {
+      "keys": ["r18", "ratingg"],
+      "title": "R18、18X 和 R18G 怎么看？",
+      "example": "R18 与 18X 常被用来表示阅读年龄门槛。以 pixiv 的分级说明为例，R-18G 另指猎奇或血腥暴力表现。这个 G 不代表普通 R18 增加一个等级。",
+      "tip": "书目站可能把 R18、R-18、18X 当作三种字面标签。想查数量时要分开看，想判断限制时以原平台提示为准。"
+    },
+    {
+      "keys": ["level", "heavy"],
+      "title": "高 H 和重口分别在提示什么？",
+      "example": "一本以日常为主的故事也可能集中出现一段令读者很不舒服的冲突。另一部的成人段落占比较高，题材却未必让同一个读者感到压迫。",
+      "tip": "先问自己在意的是篇幅占比还是某种情节。只有“重口”两个字时，不能据此推断具体内容。"
+    },
+    {
+      "keys": ["sm", "bdsm"],
+      "title": "为什么 SM 和 BDSM 的目录范围不同？",
+      "example": "有的社区用 SM 泛指权力关系，有的把它视为 BDSM 之中的一部分。作者加入一枚标签，并不保证其余相关词也会被录入。",
+      "tip": "按各自页面的含义查。两者都没有自动交代人物的同意、处境与边界。"
+    },
+    {
+      "keys": ["office", "uniform"],
+      "title": "OL、制服和职场，分别该怎么找？",
+      "example": "办公室职员在休假时可以没有制服。角色扮演里穿了制服的人，也可能根本不从事那份工作。两种情况都未必有工作主线。",
+      "tip": "职业身份看 OL，造型看制服，工作关系推动情节才更接近职场。"
+    },
+    {
+      "keys": ["cross", "change"],
+      "title": "女装、伪娘和性转是一个意思吗？",
+      "example": "换装是外观变化。伪娘是部分二次元社区使用的人设称呼。性转则可能是作者重新设定了人物，或安排了一次故事内的变化。",
+      "tip": "如果只是换上另一套装束，人物设定并未改变，不宜仅凭这点判断为性转。"
+    },
+    {
+      "keys": ["silk", "black"],
+      "title": "丝袜和黑丝，为什么查到的数量不一样？",
+      "example": "一个词说服饰种类，另一个还限定了颜色。按字面理解黑丝更窄，但整理者可能只选其中一个词，数据库并不一定自动补上较宽的那个。",
+      "tip": "目录数量既受内容影响，也受标注习惯影响。两处数字相加不能得到去重后的作品总量。"
+    },
+    {
+      "keys": ["fan", "cosplay"],
+      "title": "同人与角色扮演怎样分清？",
+      "example": "作者沿用既有角色重新构思成年人物的故事，属于创作来源问题。原创人物在节庆里扮成某一角色，则是其故事中的一段活动。",
+      "tip": "先问角色来自谁的原作，再问人物在情节中做了什么。两个词能够共存，但都不是授权声明。"
+    },
+    {
+      "keys": ["short", "collection"],
+      "title": "短篇为什么也会有很长的书目？",
+      "example": "某条记录可能合并了十几篇相互独立的短作。短篇说明单个故事的组织形式，合集则说明编辑怎样把这些作品放在一条记录里。",
+      "tip": "看每篇是否单独成章，留意一条记录里有没有多个标题和署名。合集的总字数并不等于单篇长度。"
+    },
+    {
+      "keys": ["contrast", "lower"],
+      "title": "反差和下克上都需要身份互换吗？",
+      "example": "反差可以只体现在话语风格上，例如一位严肃的负责人在熟人面前十分随和。下克上则要先存在职位、地位或权力上的相对高低。",
+      "tip": "看人物之间的相对位置有没有发生变化。若只是同一个人的两种面貌，反差会更贴切。"
+    },
+    {
+      "keys": ["plot", "light"],
+      "title": "剧情向等于微肉吗？",
+      "example": "作品有完整的人物动机和事件线，说明剧情占有一席之地。它可以保留较多成人段落。微肉则是作者对另一种内容比重的估计。",
+      "tip": "选择剧情向是关注故事结构。希望减少特定内容时，还要另看强度和题材提示。"
+    },
+    {
+      "keys": ["nts", "ntr"],
+      "title": "NTS 和 NTR，知情和主动有什么区别？",
+      "example": "一段关系出现第三方，原本的伴侣可能最后才知道，也可能早已了解并参与安排。前一种写法常把信任受损放在中心，后一种则会额外讨论主动性。",
+      "tip": "把“有没有第三方”“谁促成变化”“所有人是否同意”分开问。NTS 和 NTR 提供的线索不同。"
+    },
+    {
+      "keys": ["affair", "swap"],
+      "title": "出轨和换妻能从人数来区分吗？",
+      "example": "两对成年伴侣共同约定调整关系，故事可能讨论各自是否接受新的边界。如果其中有人违反约定，叙事也可能转向信任破裂。",
+      "tip": "判断出轨要看约定有没有被打破。换妻交代的是一种关系安排，不能单凭角色数判断。"
+    },
+    {
+      "keys": ["single", "one"],
+      "title": "单女主就一定是 1v1 吗？",
+      "example": "一部小说只跟随一位女主，但她可能经历多段感情。另一部小说有两位主角，各自拥有固定伴侣。两种写法统计的对象不同。",
+      "tip": "先查主角数量，再查每条感情线的配对方式。只想找稳定配对时，1v1 提供的线索更直接。"
+    },
+    {
+      "keys": ["dual", "gl"],
+      "title": "双女主是否都属于百合？",
+      "example": "两位成年女性可以作为同行或对手共同推动故事，也可以发展感情。两条人物线同样重要时都可能标双女主。",
+      "tip": "双女主说的是主角配置，百合提示感情方向。两项可以同时出现。"
+    },
+    {
+      "keys": ["pureh", "level"],
+      "title": "纯肉和高H，哪一个更强调篇幅？",
+      "example": "两本书都标高H，一本以人物成长为线索，另一本只留下很短的情节过渡。整理者更可能给后者补上纯肉。",
+      "tip": "比较时先看成人描写占比，再看有没有独立的情节主线。两个词都没有固定字数门槛。"
+    },
+    {
+      "keys": ["nonh", "light"],
+      "title": "非H 和微肉是同一个意思吗？",
+      "example": "有的作者把含蓄带过的描写归为非H，有的作者则在相同情况下标微肉。两者的边界容易随整理者变化。",
+      "tip": "先确认标签针对整本书还是某一篇。成人站的年龄提示始终适用。"
+    },
+    {
+      "keys": ["mistress", "obey"],
+      "title": "主仆与服从，哪个描述身份？",
+      "example": "管家按职责照顾雇主，在其他场合却由雇主听取管家的安排。身份称谓和具体互动可以呈现不同方向。",
+      "tip": "看角色的身份用主仆，关注哪一方遵循规则用服从。自愿与否需要单独说明。"
+    },
+    {
+      "keys": ["ongoing", "done"],
+      "title": "标着完结，为什么还有连载？",
+      "example": "某一卷已经完结，系列下一卷仍在连载。另一种情况是原作已经收尾，译本还在逐章更新。",
+      "tip": "先核对版本和卷次，再对比更新日期。目录状态只说明记录时的情况。"
+    }
+  ],
+  "examples": [
+    {
+      "id": "287ee411dabb4863bfc1665b1fc3912e",
+      "title": "燕云长歌",
+      "terms": ["long", "ntl", "swords"],
+      "note": "把 NTL 和武侠拆开看，前者提示叙述立场，后者交代江湖背景。长篇只说明这份书目怎样划分篇幅。",
+      "categories": ["swords"],
+      "tags": ["long", "ntl", "swords"]
+    },
+    {
+      "id": "21553918ccba43ab871eb0dbfe35ed8a",
+      "title": "承渊记",
+      "terms": ["harem", "long", "magic", "old"],
+      "note": "古风和玄幻可以同时描述一套虚构世界。后宫补充了关系结构，三个词彼此没有替代作用。",
+      "categories": ["magic"],
+      "tags": ["harem", "long", "magic", "old"]
+    },
+    {
+      "id": "517d141287c04e04b6ec71f291c4beec",
+      "title": "一苇山河谣",
+      "terms": ["train", "long", "swords", "contrast", "np", "bl"],
+      "note": "武侠、反差、NP 与耽美把背景、角色、人数和配对方向分开标出。若只关心人物关系，可先看后两项。",
+      "categories": ["swords"],
+      "tags": ["train", "long", "contrast", "np", "bl"]
+    },
+    {
+      "id": "CfoxBWIpGI",
+      "title": "苍主",
+      "terms": ["harem", "long", "world", "fantasy", "fast", "magic"],
+      "note": "异世界交代故事舞台，奇幻与玄幻描述设定风格，爽文则是阅读取向。这些标签都无法推出人物是如何来到这个世界的。",
+      "categories": ["fantasy", "magic"],
+      "tags": ["harem", "long", "world", "fast"]
+    },
+    {
+      "id": "fd7827b31b0c4bbd81e958a971895a68",
+      "title": "折阙",
+      "terms": ["plot", "history", "female", "one", "medium"],
+      "note": "和《浮舟记》对读标签，历史、剧情和 1v1 都相同。想用篇幅区分二者，这本标的是中篇。",
+      "categories": ["history"],
+      "tags": ["plot", "female", "one", "medium"]
+    },
+    {
+      "id": "b7898ae126dd4624b7e5b965a0d494a4",
+      "title": "浮舟记",
+      "terms": ["plot", "history", "female", "one", "short"],
+      "note": "这份短篇书目也标有剧情和 1v1。篇幅较短并不妨碍它标出感情线结构。可以对照《折阙》的中篇标记。",
+      "categories": ["history"],
+      "tags": ["plot", "female", "one", "short"]
+    },
+    {
+      "id": "035b746436c14f72905bbf9965c46f30",
+      "title": "珠帘",
+      "terms": ["plot", "np", "history", "female", "medium"],
+      "note": "这里同时出现 NP 和适合女生，前者描述多人关系，后者是读者定位。两项都没有确定第一人称由谁来讲。",
+      "categories": ["history"],
+      "tags": ["plot", "np", "female", "medium"]
+    },
+    {
+      "id": "204708e63128424c9f0e19fb916cd359",
+      "title": "灵兮传",
+      "terms": ["ntr", "long", "swords", "magic", "xian", "old", "agency"],
+      "note": "这份书目同时出现武侠、玄幻和仙侠。它们交代不同的世界设定，NTR 则提示读者另看关系冲突。",
+      "categories": ["magic"],
+      "tags": ["ntr", "long", "swords", "magic", "xian", "old", "agency"]
+    },
+    {
+      "id": "d46c6c686184416b8ea5dc53ce5d24f4",
+      "title": "绝望的尽头",
+      "terms": ["ntr", "train", "wife", "long", "green"],
+      "note": "人妻交代婚姻状态，NTR 和绿帽提示信任冲突。调教涉及另一类内容预警，不能从婚姻状态单独推出。",
+      "categories": ["ntr"],
+      "tags": ["ntr", "train", "wife", "long", "green"]
+    },
+    {
+      "id": "d8fec904be6646498c7aa7f503e2afc8",
+      "title": "无限世界",
+      "terms": ["plot", "contrast", "fan", "medium"],
+      "note": "同人说明创作来源，反差提示人设或处境变化。还想判断情节在作品里的分量，可以对照剧情标签。",
+      "categories": ["fan"],
+      "tags": ["plot", "contrast", "medium"]
+    },
+    {
+      "id": "a9096fc30d914bc4b114eadd86d7e90a",
+      "title": "海岛求生游戏",
+      "terms": ["harem", "long", "portal"],
+      "note": "穿越说明人物进入新环境的方式。后宫交代感情线如何组织，长篇只说篇幅，三项可以分别筛选。",
+      "categories": ["portal"],
+      "tags": ["harem", "long", "portal"]
+    },
+    {
+      "id": "3263f47ec8434852ac2d4d2ad8aec835",
+      "title": "仙子的修行合集",
+      "terms": ["collection", "ntr", "long", "ntl", "green", "magic"],
+      "note": "书名明确标了合集，目录同时列出 NTR、NTL 与绿帽。汇总标签可能分属不同篇目，无法直接套用到每一篇。",
+      "categories": ["magic"],
+      "tags": ["collection", "ntr", "long", "ntl", "green", "magic"]
+    },
+    {
+      "id": "75c06ad10d744cb7acbadba8b05adf05",
+      "title": "极品家丁之死灰复燃",
+      "terms": ["ntr", "wife", "ntl", "fan", "medium"],
+      "note": "NTR 与 NTL 在同一条中篇记录中并列。它们分别提示可能出现的两个视角，人妻则指角色身份。",
+      "categories": ["fan"],
+      "tags": ["ntr", "wife", "ntl", "medium"]
+    },
+    {
+      "id": "eacc29cb87a343548b9c2417fc2a422b",
+      "title": "荆棘王妃",
+      "terms": ["train", "swords", "contrast", "medium"],
+      "note": "反差通常描述形象或处境的变化，调教另行提示权力关系。两项同时出现，仍须单独判断作品的内容边界。",
+      "categories": ["swords"],
+      "tags": ["train", "contrast", "medium"]
+    },
+    {
+      "id": "e671abbb613443b1bc044a74ff128463",
+      "title": "江山风雨录",
+      "terms": ["harem", "long", "swords"],
+      "note": "这条书目只有几项线索。武侠交代世界背景，后宫概括关系结构，长篇提示阅读投入。无法据此确定是否已完结。",
+      "categories": ["swords"],
+      "tags": ["harem", "long"]
+    },
+    {
+      "id": "d2bfc1fae49b44cc8fbf1d97310c552e",
+      "title": "离线时刻",
+      "terms": ["plot", "fantasy", "np", "female", "medium"],
+      "note": "用这本和《当神明坠下王座》比较，奇幻、NP 与读者定位接近。本条多了剧情标记，篇幅也从短篇换成中篇。",
+      "categories": ["fantasy"],
+      "tags": ["plot", "np", "female", "medium"]
+    },
+    {
+      "id": "01e21c691282422a988b31cd9a72f7cc",
+      "title": "每一世她都赢麻了",
+      "terms": ["plot", "portal", "fast", "female", "medium"],
+      "note": "穿越说明背景变化的途径，爽文描述阅读感受。两者同时出现，仍然无法判断这是第几人称叙述。",
+      "categories": ["portal"],
+      "tags": ["plot", "fast", "female", "medium"]
+    },
+    {
+      "id": "a0240b3c24e2417497999a4f51609993",
+      "title": "当神明坠下王座",
+      "terms": ["fantasy", "np", "female", "short"],
+      "note": "这条短篇记录同时列有奇幻和 NP。背景、关系和篇幅可以独立变化，适合和《离线时刻》对照。",
+      "categories": ["fantasy"],
+      "tags": ["np", "female", "short"]
+    },
+    {
+      "id": "1d192bc1a9e74569b1abbe10a6a0d03a",
+      "title": "如我所书——不同以往的浪漫故事",
+      "terms": ["train", "love", "uniform", "harem", "plot", "fan", "medium"],
+      "note": "纯爱与后宫在这条记录中同时出现。一个词说感情基调，一个词说关系结构，若在意单一配对，还要另查 1v1。",
+      "categories": ["fan"],
+      "tags": ["train", "love", "uniform", "harem", "plot", "medium"]
+    },
+    {
+      "id": "576c759481f946e8ac81879b00d9c9bc",
+      "title": "在恐怖游戏中换一种方式生存",
+      "terms": ["sm", "dark", "female", "heroine", "medium"],
+      "note": "SM 是题材预警，暗黑则描述整体气氛。女主指主角设置，适合女生指读者定位，两者可以同时标注。",
+      "categories": ["heroine"],
+      "tags": ["sm", "dark", "female", "medium"]
+    }
+  ]
+}
